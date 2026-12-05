@@ -12,7 +12,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from lib import SITE, pfile, abs_url
-import pages_home, pages_services, pages_products, pages_xfsa, pages_company
+import pages_home, pages_services, pages_products, pages_xfsa, pages_company, pages_downloads
 
 def write(rel_path, content):
     out = os.path.join(ROOT, pfile(rel_path))
@@ -30,6 +30,8 @@ def main():
             write(p, html_)
             paths.append((p, "0.9" if p.count("/") <= 1 else "0.8"))
     p, html_ = pages_company.notfound(); write(p, html_)
+    # Hidden client downloads page: built, but intentionally left out of the sitemap and menus
+    p, html_ = pages_downloads.downloads(); write(p, html_)
 
     today = datetime.date.today().isoformat()
     urls = "\n".join(f"  <url><loc>{abs_url(p)}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>" for p, pr in paths)

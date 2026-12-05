@@ -608,3 +608,21 @@ img[data-zoom] { cursor: zoom-in; transition: transform .3s ease; }
 .spot .item .btn-row { flex-direction: column; gap: 10px; }
 .spot .item .btn { width: 100%; }
 .offer .badge svg { width: 15px; height: 15px; flex: none; }
+
+/* ===== Downloads page ===== */
+.dl-card { border: 1px solid rgba(239,15,13,.35); border-radius: var(--radius-lg); padding: 34px; background: radial-gradient(600px 260px at 0% 0%, rgba(239,15,13,.14), transparent 60%), var(--surface); }
+.dl-card h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 8px 0 0; }
+.dl-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.badge-latest { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; background: var(--green); color: #052e16; padding: 4px 9px; border-radius: 5px; }
+.btn-lg { padding: 17px 28px; font-size: 1.04rem; }
+.btn-sm { padding: 7px 12px; font-size: .82rem; }
+.dl-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 0 0 22px; }
+.dl-meta div { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.dl-meta dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.dl-meta dd { margin: 4px 0 0; font-weight: 600; word-break: break-word; }
+.dl-hash { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.dl-hash span { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; color: var(--text-3); }
+.dl-hash code { font-family: var(--mono); font-size: .82rem; color: #8be9f7; word-break: break-all; flex: 1; min-width: 200px; }
+.dl-notes { margin-top: 22px; }
+.dl-notes h3 { font-size: 1rem; }
+pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: .84rem; color: #8be9f7; white-space: pre-wrap; word-break: break-all; }

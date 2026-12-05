@@ -159,3 +159,31 @@ WebP at ~1600 px wide keeps pages fast (PNG/JPG also work).
 All service and product content was migrated from the existing Xploit pages (services, SafeMind, Xploit GRC, SCADA Simulator and the free OT Cyber Range). Statistics on the SafeMind page are attributed to their published sources (Verizon DBIR, IBM X-Force, SANS). Customer results are labelled as reported by SafeMind for one client. Client logos come from the existing services page. Review prices before publishing if they have changed.
 
 © Xploit Cyber Security Services, registered in the United Arab Emirates.
+
+---
+
+## 11. Client downloads page (hidden)
+
+- URL: `https://xploit-security.com/downloads/`. It isn't in the menu, footer or sitemap, and it's marked `noindex,nofollow`, so search engines won't list it. Send the link only to registered clients.
+- The page reads **`downloads/releases.json`**. To publish or update a release, edit that file directly on GitHub (pencil icon → Commit). No rebuild needed.
+
+```json
+{
+  "releases": [
+    {
+      "product": "Xploit Firewall Security Analyzer",
+      "version": "2.1.9",
+      "file": "XploitFSA-2.1.9-x64.msi",
+      "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.msi",
+      "size_mb": 48.2,
+      "sha256": "paste-the-hash-here",
+      "released": "2026-12-05",
+      "platform": "Windows 64-bit (x64) · MSI installer",
+      "notes": ["First public release"]
+    }
+  ]
+}
+```
+- Put the newest release **first**. Older entries appear automatically under "Previous versions". Leave `url` empty to show "on request".
+- Get the SHA-256 in PowerShell: `(Get-FileHash .\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash`
+- `tools/build.py` creates `releases.json` only if it doesn't exist, so it never overwrites your edits.
