@@ -6,18 +6,29 @@ from lib import *
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STARTER_RELEASES = {
-    "_help": "Edit this file to publish a release. Newest first. 'url' is the public R2 address of the MSI. Get the SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash",
+    "_help": "Edit this file to publish a release. Newest release first. Use only https://downloads.xploit-security.com/ links. SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash",
     "releases": [
         {
             "product": "Xploit Firewall Security Analyzer",
             "version": "2.1.9",
             "file": "XploitFSA-2.1.9-x64.msi",
-            "url": "",
-            "size_mb": None,
-            "sha256": "",
+            "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.msi",
+            "size_mb": 56.3,
+            "sha256": "EE0624290A3D55023E36AC54E99E80D87396941AFF29F406BD6C966B06CB2597",
             "released": "2026-12-05",
             "platform": "Windows 64-bit (x64) · MSI installer",
             "notes": []
+        }
+    ],
+    "documents": [
+        {
+            "title": "XFSA Desktop End User Manual",
+            "description": "Installation, activation, running assessments and understanding your reports.",
+            "version": "1.0",
+            "file": "XFSA_Desktop_End_User_Manual_v1.0.pdf",
+            "url": "https://downloads.xploit-security.com/XFSA_Desktop_End_User_Manual_v1.0.pdf",
+            "size_mb": 10.8,
+            "format": "PDF"
         }
     ]
 }
@@ -29,7 +40,7 @@ def ensure_releases_json():
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if not os.path.exists(p):
         with open(p, "w", encoding="utf-8") as f:
-            json.dump(STARTER_RELEASES, f, indent=2)
+            json.dump(STARTER_RELEASES, f, indent=2, ensure_ascii=False)
 
 
 def downloads():
@@ -39,13 +50,17 @@ def downloads():
     body = f'''<section class="page-hero grid-bg"><div class="container">
 <span class="eyebrow">Client downloads · Xploit Firewall Security Analyzer</span>
 <h1>Download XFSA</h1>
-<p class="lead">Thank you for registering. Download the latest XFSA desktop installer below, verify it, and activate it with the license or trial key we sent you.</p>
+<p class="lead">Thank you for registering. Download the latest XFSA desktop installer and the End User Manual below, verify the installer, and activate it with the license or trial key we sent you.</p>
 <div class="trust-row"><span>{icon("check")}Windows 64-bit</span><span>{icon("check")}Verified with SHA-256</span><span>{icon("check")}Licensed per firewall</span></div>
 </div></section>
 
 <section class="section"><div class="container">
 <div id="dl-latest" aria-live="polite">
   <div class="dl-card"><p class="muted">Loading the latest release…</p></div>
+</div>
+<div id="dl-docs-wrap" hidden>
+  <h2 class="dl-sub">Documentation</h2>
+  <div class="dl-docs" id="dl-docs"></div>
 </div>
 <noscript><div class="dl-card"><p>This page needs JavaScript to list releases. Please email <a class="text-red" href="mailto:{SITE["email"]}">{SITE["email"]}</a> for your download link.</p></div></noscript>
 </div></section>
@@ -56,7 +71,7 @@ def downloads():
 <div class="step reveal"><span class="num">01</span><h3>Download</h3><p>Download the MSI installer for the latest version using the button above.</p></div>
 <div class="step reveal"><span class="num">02</span><h3>Verify</h3><p>Check the file's SHA-256 matches the value on this page (command below), and that the installer's digital signature shows Xploit Cyber Security Services.</p></div>
 <div class="step reveal"><span class="num">03</span><h3>Install</h3><p>Run the MSI on a Windows 64-bit machine with administrator rights and follow the setup wizard.</p></div>
-<div class="step reveal"><span class="num">04</span><h3>Activate</h3><p>Open XFSA and enter the license or trial key from your welcome email.</p></div>
+<div class="step reveal"><span class="num">04</span><h3>Activate</h3><p>Open XFSA and enter the license or trial key from your welcome email. The End User Manual covers activation and your first assessment step by step.</p></div>
 </div>
 <div class="split" style="margin-top:40px;align-items:start">
 <div class="card reveal"><h3>Verify the download (PowerShell)</h3>

@@ -5,6 +5,8 @@
   var prevSection = document.getElementById("previous");
   var prevBody = document.getElementById("dl-prev");
   var hashCmd = document.getElementById("dl-hashcmd");
+  var docsWrap = document.getElementById("dl-docs-wrap");
+  var docsEl = document.getElementById("dl-docs");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -16,12 +18,27 @@
     var d = new Date(s + (s.length === 10 ? "T00:00:00" : ""));
     return isNaN(d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
-  function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  // Only links on the official download domain are shown (never the r2.dev development URL)
+  function safeUrl(u) { return /^https:\/\/downloads\.xploit-security\.com\//i.test(u || "") ? u : ""; }
   function contactBlock(msg) {
     return '<div class="dl-card"><h2>' + esc(msg) + "</h2><p>Please email <a class=\"text-red\" href=\"mailto:hello@xploit-security.com?subject=XFSA%20download%20link\">hello@xploit-security.com</a> or message us on <a class=\"text-red\" href=\"https://wa.me/14073074965\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> and we'll send your download link right away.</p></div>";
   }
 
+  function renderDocs(docs) {
+    docs = (docs || []).filter(function (x) { return safeUrl(x.url); });
+    if (!docs.length || !docsEl) return;
+    docsEl.innerHTML = docs.map(function (x) {
+      var meta = [x.format || "PDF", x.version ? "v" + x.version : "", x.size_mb ? x.size_mb + " MB" : ""].filter(Boolean).join(" · ");
+      return '<div class="dl-doc"><div class="dl-doc-ico" aria-hidden="true">PDF</div><div class="dl-doc-body"><h3>' + esc(x.title) + "</h3>" +
+        (x.description ? "<p>" + esc(x.description) + "</p>" : "") + '<span class="dl-doc-meta">' + esc(meta) + "</span></div>" +
+        '<div class="dl-doc-actions"><a class="btn btn-ghost btn-sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">View</a>' +
+        '<a class="btn btn-primary btn-sm" href="' + esc(x.url) + '" download="' + esc(x.file || "") + '">Download</a></div></div>';
+    }).join("");
+    docsWrap.hidden = false;
+  }
+
   function render(data) {
+    renderDocs(data && data.documents);
     var list = (data && data.releases) || [];
     if (!list.length) { latestEl.innerHTML = contactBlock("No release is published yet."); return; }
     var r = list[0];

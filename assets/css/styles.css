@@ -626,3 +626,12 @@ img[data-zoom] { cursor: zoom-in; transition: transform .3s ease; }
 .dl-notes { margin-top: 22px; }
 .dl-notes h3 { font-size: 1rem; }
 pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: .84rem; color: #8be9f7; white-space: pre-wrap; word-break: break-all; }
+.dl-sub { font-size: 1.4rem; margin: 40px 0 16px; }
+.dl-docs { display: grid; gap: 14px; }
+.dl-doc { display: grid; grid-template-columns: 56px 1fr auto; gap: 18px; align-items: center; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); padding: 20px 22px; }
+.dl-doc-ico { width: 56px; height: 64px; border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; font-size: .78rem; color: #fff; background: linear-gradient(160deg, var(--red), #8f0a08); }
+.dl-doc-body h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.dl-doc-body p { font-size: .92rem; margin-bottom: 6px; }
+.dl-doc-meta { font-family: var(--mono); font-size: .74rem; color: var(--text-3); }
+.dl-doc-actions { display: flex; gap: 8px; }
+@media (max-width: 640px) { .dl-doc { grid-template-columns: 48px 1fr; } .dl-doc-ico { width: 48px; height: 56px; } .dl-doc-actions { grid-column: 1 / -1; } .dl-doc-actions .btn { flex: 1; } }
