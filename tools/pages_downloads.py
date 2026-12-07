@@ -5,19 +5,37 @@ from lib import *
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-STARTER_RELEASES = {
-    "_help": "Edit this file to publish a release. Newest release first. Use only https://downloads.xploit-security.com/ links. SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash",
+STARTER_RELEASES = json.loads(r"""{
+    "_help": "Edit this file to publish a release. Newest release first. Each release lists its download packages (MSI, ZIP). Use only https://downloads.xploit-security.com/ links. SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash",
     "releases": [
         {
             "product": "Xploit Firewall Security Analyzer",
             "version": "2.1.9",
-            "file": "XploitFSA-2.1.9-x64.msi",
-            "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.msi",
-            "size_mb": 56.3,
-            "sha256": "EE0624290A3D55023E36AC54E99E80D87396941AFF29F406BD6C966B06CB2597",
             "released": "2026-12-05",
-            "platform": "Windows 64-bit (x64) · MSI installer",
-            "notes": []
+            "platform": "Windows 64-bit (x64)",
+            "notes": [],
+            "packages": [
+                {
+                    "format": "MSI",
+                    "label": "MSI installer",
+                    "recommended": true,
+                    "description": "Standard Windows installer. Recommended for most users.",
+                    "file": "XploitFSA-2.1.9-x64.msi",
+                    "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.msi",
+                    "size_mb": 56.3,
+                    "sha256": "ee0624290a3d55023e36ac54e99e80d87396941aff29f406bd6c966b06cb2597"
+                },
+                {
+                    "format": "ZIP",
+                    "label": "ZIP archive",
+                    "recommended": false,
+                    "description": "The same release as a ZIP archive, for networks or browsers that block .msi downloads. Extract it before installing.",
+                    "file": "XploitFSA-2.1.9-x64.zip",
+                    "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.zip",
+                    "size_mb": 55.3,
+                    "sha256": "eb11c508ca91ff553a51f0eea3badf3a0c783ceda2bb2af843b531a731b901ca"
+                }
+            ]
         }
     ],
     "documents": [
@@ -31,7 +49,7 @@ STARTER_RELEASES = {
             "format": "PDF"
         }
     ]
-}
+}""")
 
 
 def ensure_releases_json():
@@ -50,7 +68,7 @@ def downloads():
     body = f'''<section class="page-hero grid-bg"><div class="container">
 <span class="eyebrow">Client downloads · Xploit Firewall Security Analyzer</span>
 <h1>Download XFSA</h1>
-<p class="lead">Thank you for registering. Download the latest XFSA desktop installer and the End User Manual below, verify the installer, and activate it with the license or trial key we sent you.</p>
+<p class="lead">Thank you for registering. Download the latest XFSA desktop installer (MSI or ZIP) and the End User Manual below, verify the installer, and activate it with the license or trial key we sent you.</p>
 <div class="trust-row"><span>{icon("check")}Windows 64-bit</span><span>{icon("check")}Verified with SHA-256</span><span>{icon("check")}Licensed per firewall</span></div>
 </div></section>
 
@@ -68,14 +86,14 @@ def downloads():
 <section class="section section-alt"><div class="container">
 {section_head("Installation", "Install in four steps.")}
 <div class="steps">
-<div class="step reveal"><span class="num">01</span><h3>Download</h3><p>Download the MSI installer for the latest version using the button above.</p></div>
+<div class="step reveal"><span class="num">01</span><h3>Download</h3><p>Download the MSI installer, or the ZIP archive if your network blocks .msi files, then extract it.</p></div>
 <div class="step reveal"><span class="num">02</span><h3>Verify</h3><p>Check the file's SHA-256 matches the value on this page (command below), and that the installer's digital signature shows Xploit Cyber Security Services.</p></div>
 <div class="step reveal"><span class="num">03</span><h3>Install</h3><p>Run the MSI on a Windows 64-bit machine with administrator rights and follow the setup wizard.</p></div>
 <div class="step reveal"><span class="num">04</span><h3>Activate</h3><p>Open XFSA and enter the license or trial key from your welcome email. The End User Manual covers activation and your first assessment step by step.</p></div>
 </div>
 <div class="split" style="margin-top:40px;align-items:start">
 <div class="card reveal"><h3>Verify the download (PowerShell)</h3>
-<p>Run this in the folder where you saved the file and compare the result with the SHA-256 shown for your version:</p>
+<p>Run this in the folder where you saved the file and compare the result with the SHA-256 shown for the file you downloaded:</p>
 <pre class="code" id="dl-hashcmd">Get-FileHash .\\XploitFSA-x64.msi -Algorithm SHA256</pre>
 <p class="small muted">To check the signature: right-click the MSI → Properties → Digital Signatures.</p></div>
 <div class="card reveal"><h3>Need help?</h3>

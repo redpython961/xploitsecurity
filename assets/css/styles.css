@@ -635,3 +635,16 @@ pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius
 .dl-doc-meta { font-family: var(--mono); font-size: .74rem; color: var(--text-3); }
 .dl-doc-actions { display: flex; gap: 8px; }
 @media (max-width: 640px) { .dl-doc { grid-template-columns: 48px 1fr; } .dl-doc-ico { width: 48px; height: 56px; } .dl-doc-actions { grid-column: 1 / -1; } .dl-doc-actions .btn { flex: 1; } }
+.dl-choose { font-size: 1.05rem; margin: 4px 0 14px; }
+.dl-pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dl-pkg { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dl-pkg.rec { border-color: rgba(239,15,13,.45); }
+.dl-pkg h3 { font-size: 1.15rem; margin: 0; }
+.dl-pkg p { font-size: .92rem; margin: 0; }
+.dl-pkg-top { display: flex; align-items: center; gap: 10px; }
+.dl-fmt { font-family: var(--mono); font-weight: 600; font-size: .78rem; letter-spacing: .08em; padding: 6px 10px; border-radius: 6px; color: #fff; background: linear-gradient(160deg, var(--red), #8f0a08); }
+.dl-pkg:not(.rec) .dl-fmt { background: linear-gradient(160deg, #2b3445, #161c27); border: 1px solid var(--line-2); }
+.dl-pkg-file { font-family: var(--mono); font-size: .82rem; word-break: break-all; }
+.dl-pkg .dl-hash code { min-width: 0; font-size: .74rem; }
+.dl-get { margin-top: auto; width: 100%; }
+@media (max-width: 760px) { .dl-pkgs { grid-template-columns: 1fr; } }

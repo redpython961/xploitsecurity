@@ -37,50 +37,64 @@
     docsWrap.hidden = false;
   }
 
+  // A release can list several packages (MSI, ZIP). Older single-file entries still work.
+  function packagesOf(r) {
+    var list = (r.packages && r.packages.length) ? r.packages
+      : (r.url ? [{ format: (r.file || "").split(".").pop().toUpperCase(), label: "Installer", recommended: true, file: r.file, url: r.url, size_mb: r.size_mb, sha256: r.sha256 }] : []);
+    return list.filter(function (p) { return safeUrl(p.url); });
+  }
+
+  function pkgCard(p, i) {
+    var meta = [p.format, p.size_mb ? p.size_mb + " MB" : ""].filter(Boolean).join(" · ");
+    return '<div class="dl-pkg' + (p.recommended ? " rec" : "") + '">' +
+      '<div class="dl-pkg-top"><span class="dl-fmt">' + esc(p.format || "") + "</span>" +
+      (p.recommended ? '<span class="badge-latest">RECOMMENDED</span>' : "") + "</div>" +
+      "<h3>" + esc(p.label || p.file) + "</h3>" +
+      (p.description ? "<p>" + esc(p.description) + "</p>" : "") +
+      '<div class="dl-pkg-file">' + esc(p.file) + (meta ? ' <span class="muted">· ' + esc(meta) + "</span>" : "") + "</div>" +
+      (p.sha256 ? '<div class="dl-hash"><span>SHA-256</span><code id="dl-sha-' + i + '">' + esc(p.sha256.toLowerCase()) + '</code><button type="button" class="btn btn-ghost btn-sm" data-copy="dl-sha-' + i + '">Copy</button></div>' : "") +
+      '<a class="btn ' + (p.recommended ? "btn-primary" : "btn-ghost") + ' btn-lg dl-get" href="' + esc(p.url) + '" download="' + esc(p.file) + '" rel="noopener">Download ' + esc(p.format || "") + "</a></div>";
+  }
+
   function render(data) {
     renderDocs(data && data.documents);
     var list = (data && data.releases) || [];
     if (!list.length) { latestEl.innerHTML = contactBlock("No release is published yet."); return; }
     var r = list[0];
-    var link = safeUrl(r.url);
+    var pkgs = packagesOf(r);
     var notes = (r.notes || []).filter(Boolean);
-    var meta = [
-      ["Version", r.version], ["Released", fmtDate(r.released)], ["File", r.file],
-      ["Size", r.size_mb ? r.size_mb + " MB" : ""], ["Platform", r.platform]
-    ].filter(function (x) { return x[1]; });
+    var meta = [["Version", r.version], ["Released", fmtDate(r.released)], ["Platform", r.platform]].filter(function (x) { return x[1]; });
 
     var html = '<div class="dl-card reveal in">' +
-      '<div class="dl-head"><div><span class="badge-latest">LATEST</span><h2>' + esc(r.product || "Xploit Firewall Security Analyzer") + " " + esc(r.version) + "</h2></div>" +
-      (link
-        ? '<a class="btn btn-primary btn-lg" href="' + esc(link) + '" download="' + esc(r.file) + '" rel="noopener" id="dl-btn">Download ' + esc(r.file) + "</a>"
-        : '<a class="btn btn-ghost" href="mailto:hello@xploit-security.com?subject=XFSA%20download%20link">Request download link</a>') +
-      "</div>" +
+      '<div class="dl-head"><div><span class="badge-latest">LATEST</span><h2>' + esc(r.product || "Xploit Firewall Security Analyzer") + " " + esc(r.version) + "</h2></div></div>" +
       '<dl class="dl-meta">' + meta.map(function (m) { return "<div><dt>" + esc(m[0]) + "</dt><dd>" + esc(m[1]) + "</dd></div>"; }).join("") + "</dl>";
-    if (r.sha256) {
-      html += '<div class="dl-hash"><span>SHA-256</span><code id="dl-sha">' + esc(r.sha256.toLowerCase()) + '</code><button type="button" class="btn btn-ghost btn-sm" id="dl-copy">Copy</button></div>';
+    if (pkgs.length) {
+      html += '<h3 class="dl-choose">Choose your download</h3><div class="dl-pkgs">' + pkgs.map(pkgCard).join("") + "</div>";
+    } else {
+      html += '<p>The download for this version is being prepared. <a class="text-red" href="mailto:hello@xploit-security.com?subject=XFSA%20download%20link">Contact us</a> and we\'ll send it directly.</p>';
     }
     if (notes.length) {
       html += '<div class="dl-notes"><h3>What\'s new</h3><ul class="check-list">' + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
     }
-    if (!link) html += '<p class="note">The download for this version is being prepared. Contact us and we\'ll send it directly.</p>';
     html += "</div>";
     latestEl.innerHTML = html;
 
-    if (hashCmd && r.file) hashCmd.textContent = "Get-FileHash .\\" + r.file + " -Algorithm SHA256";
-    var copy = document.getElementById("dl-copy");
-    if (copy) copy.addEventListener("click", function () {
-      var t = document.getElementById("dl-sha").textContent;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
-        copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1800);
-      }).catch(function () { copy.textContent = "Select & copy"; });
+    if (hashCmd && pkgs.length) hashCmd.textContent = pkgs.map(function (p) { return "Get-FileHash .\\" + p.file + " -Algorithm SHA256"; }).join("\n");
+    latestEl.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = document.getElementById(btn.getAttribute("data-copy")).textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+          btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+        }).catch(function () { btn.textContent = "Select & copy"; });
+      });
     });
 
     var older = list.slice(1);
     if (older.length && prevSection) {
       prevBody.innerHTML = older.map(function (o) {
-        var l = safeUrl(o.url);
-        return "<tr><td>" + esc(o.version) + "</td><td>" + esc(fmtDate(o.released)) + "</td><td>" + esc(o.file) + "</td><td>" +
-          (l ? '<a class="text-red" href="' + esc(l) + '" download="' + esc(o.file) + '">Download</a>' : "On request") + "</td></tr>";
+        var ps = packagesOf(o);
+        return "<tr><td>" + esc(o.version) + "</td><td>" + esc(fmtDate(o.released)) + "</td><td>" + esc(ps.map(function (p) { return p.file; }).join(", ") || o.file || "") + "</td><td>" +
+          (ps.length ? ps.map(function (p) { return '<a class="text-red" href="' + esc(p.url) + '" download="' + esc(p.file) + '">' + esc(p.format || "Download") + "</a>"; }).join(" · ") : "On request") + "</td></tr>";
       }).join("");
       prevSection.hidden = false;
     }
