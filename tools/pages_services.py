@@ -85,7 +85,7 @@ def vciso():
 {section_head("Typical vCISO responsibilities", "Everything a CISO owns, delivered on your terms.")}
 <div class="grid grid-2">
 <div class="card reveal"><h3>Program leadership</h3>{checks(["Security strategy, roadmap and budget planning", "Information security policies and standards", "Risk register ownership and treatment decisions", "Security committee setup and facilitation", "Vendor and third-party risk oversight"])}</div>
-<div class="card reveal"><h3>Compliance &amp; assurance</h3>{checks(["ISO 27001, SOC 2 and CMMC program ownership", "Audit preparation and auditor liaison", "Customer security questionnaires and trust reviews", "Incident response planning and tabletop exercises", "Regulatory alignment: NCA ECC, NESA, SAMA, CBUAE, ADGM, DIFC"])}</div>
+<div class="card reveal"><h3>Compliance &amp; assurance</h3>{checks(["ISO 27001, SOC 2 and CMMC program ownership", "Audit preparation and auditor liaison", "Customer security questionnaires and trust reviews", "Incident response planning and tabletop exercises", "Regulatory alignment: NCA ECC, NESA, SAMA, CBUAE, ADGM, VARA, DIFC"])}</div>
 </div>
 <p class="note">Pair your vCISO with Xploit GRC to run the program from one dashboard. Consultants and vCISOs can manage every client in an isolated workspace.</p>
 </div></section>
@@ -193,9 +193,10 @@ def compliance():
     ksa = [("NCA ECC", "Assess and implement core cybersecurity controls for governance, defense and resilience"), ("NCA CCC", "Ensure cloud environments meet national security and data protection standards"),
            ("SAMA Framework", "Guide financial institutions on cyber risk management and incident response"), ("Aramco SACS-002", "Support vendors and contractors in meeting Aramco's cybersecurity requirements")]
     uae = [("UAE NESA", "Assess and implement core cybersecurity measures for government and critical sectors"), ("CBUAE Framework", "Guide financial institutions on cyber risk, data protection and incident response"),
-           ("ADGM Regulations", "Support financial and fintech entities in meeting Abu Dhabi Global Market requirements"), ("DIFC Standards", "Help DIFC companies comply with data privacy, security and governance obligations")]
+           ("ADGM Regulations", "Support financial and fintech entities in meeting Abu Dhabi Global Market requirements"),
+           ("Dubai VARA", "Help virtual asset service providers meet the Virtual Assets Regulatory Authority's technology and information security requirements"), ("DIFC Standards", "Help DIFC companies comply with data privacy, security and governance obligations")]
     fw = lambda items: "".join(f'<div class="fw-item"><strong>{esc(a)}</strong><span>{esc(b)}</span></div>' for a, b in items)
-    side = f'<h3>Frameworks we deliver</h3>{chips(["ISO 27001", "SOC 2", "CMMC L1/L2", "PCI DSS", "NIST", "GDPR", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "DIFC"], "red")}'
+    side = f'<h3>Frameworks we deliver</h3>{chips(["ISO 27001", "SOC 2", "CMMC L1/L2", "PCI DSS", "NIST", "GDPR", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "VARA", "DIFC"], "red")}'
     b = f'''
 <section class="section"><div class="container">
 {section_head("Compliance, wherever you operate", "Implement controls. Close gaps. Achieve certification.", "We help organizations meet international standards and Gulf regulations with programs that hold up to auditors and actually reduce risk.")}
@@ -221,7 +222,7 @@ def compliance():
 {shot(d, "grc-risk-heatmap", "Xploit GRC risk heatmap showing risks by likelihood and impact", "Xploit GRC, risk heatmap", w=1100, h=687)}
 </div></div></section>'''
     return svc_page("compliance-risk-management", "Compliance & Risk Management", "Compliance: ISO 27001, SOC 2, CMMC, NCA, NESA",
-        "Compliance and risk management from Xploit Security: ISO 27001 implementation, SOC 2 readiness, CMMC Level 1 and 2, PCI DSS, GDPR, NCA ECC, SAMA, Aramco SACS-002, UAE NESA, CBUAE, ADGM and DIFC.",
+        "Compliance and risk management from Xploit Security: ISO 27001 implementation, SOC 2 readiness, CMMC Level 1 and 2, PCI DSS, GDPR, NCA ECC, SAMA, Aramco SACS-002, UAE NESA, CBUAE, ADGM, Dubai VARA and DIFC.",
         "ISO 27001 Consulting, SOC 2 Compliance, CMMC Consulting, NCA ECC, NESA, SAMA, SACS-002, PCI DSS, GDPR compliance, risk management",
         "Compliance &amp; risk management", "Compliance that stands up to auditors and attackers.",
         "Implementation and certification readiness for ISO 27001, SOC 2, CMMC and PCI DSS, plus deep experience with Saudi and UAE regulators, backed by practical risk management.", side, b)
@@ -270,7 +271,7 @@ def services_hub():
     cards = "".join(card(ic, esc(n), esc(ds), url(d, f"services/{s}/")) for s, n, ds, ic in SERVICES)
     disc = "".join(f'<div class="industry reveal">{icon(ic)}{esc(n)}</div>' for ic, n in disciplines)
     btns = f'<a class="btn btn-primary" href="{url(d, "contact/?type=consulting")}">Request a Consultation {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "products/")}">View products</a>'
-    side = f'<h3>Frameworks covered</h3>{chips(["ISO 27001", "NIST", "PCI DSS", "GDPR", "SOC 2", "CMMC", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "DIFC", "IEC 62443"], "red")}'
+    side = f'<h3>Frameworks covered</h3>{chips(["ISO 27001", "NIST", "PCI DSS", "GDPR", "SOC 2", "CMMC", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "VARA", "DIFC", "IEC 62443"], "red")}'
     body = page_hero(d, crumbs, "Cybersecurity services", "IT and OT cybersecurity services that strengthen resilience.",
                      "We deliver innovative, proactive and trusted services that protect critical infrastructure, enterprise applications and government organizations, designed to strengthen digital resilience and compliance in an evolving threat landscape.", btns, side)
     body += f'''<section class="section"><div class="container">{section_head("Our services", "Choose where to start.")}<div class="grid grid-3">{cards}</div></div></section>

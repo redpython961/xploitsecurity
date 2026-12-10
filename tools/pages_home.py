@@ -28,7 +28,7 @@ def home():
     ]))
     prod = [
         ("safemind", "graduation", "SafeMind", "Security awareness SaaS: microlearning, unlimited phishing simulations, AI-driven learning paths and tips in Microsoft Teams and Slack.", "SaaS", "saas"),
-        ("xploit-grc", "layers", "Xploit GRC", "Governance, risk and compliance in one platform: 38+ frameworks, risk registers, audits, evidence and IT/OT assets. SaaS or on-premises.", "SaaS · On-prem", "saas"),
+        ("xploit-grc", "layers", "Xploit GRC", "Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence and IT/OT assets. SaaS or on-premises.", "SaaS · On-prem", "saas"),
         ("firewall-security-analyzer", "shield-check", "Xploit Firewall Security Analyzer", "Automated firewall configuration audits: CVE checks, risky-rule detection, compliance scoring against NIST, PCI DSS and vendor hardening, with evidence-backed remediation.", "Audit", "saas"),
         ("scada-simulator", "cpu", "SCADA Simulator", "A tailor-made OT cyber range with authentic PLCs and a miniature plant replica to train teams and test defenses safely.", "OT", "ot"),
         ("ot-attack-scenarios", "radar", "OT Cyber Attack Scenarios", "Ten free, browser-based OT/ICS incident scenarios with XP, levels and a final certification exam.", "Free", "free"),
@@ -149,7 +149,7 @@ def home():
         <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">Explore</a></div></div></article>
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/grc-dashboard.webp")}" alt="Xploit GRC CISO dashboard" width="1100" height="687" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Proof of Concept · SaaS or on-premises</span><h3>Xploit GRC</h3>
-        <p>Governance, risk and compliance in one platform: 38+ frameworks, risk registers, audits, evidence, IT/OT assets and optional AI features you control.</p>
+        <p>Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence, IT/OT assets and optional AI features you control.</p>
         <div class="btn-row"><a class="btn btn-primary" href="{r("products/xploit-grc/")}#poc">Request a GRC POC</a><a class="btn btn-ghost" href="{r("products/xploit-grc/")}">Explore</a></div></div></article>
     </div>
     <div class="divider"></div>

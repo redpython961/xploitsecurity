@@ -160,7 +160,7 @@ def grc():
     crumbs = [("Products", "products/"), ("Xploit GRC", path)]
     btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">Discover features</a>'
     side = f'''<h3>At a glance</h3>
-<div class="kpi-row" style="margin-top:6px"><div><strong>38+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
+<div class="kpi-row" style="margin-top:6px"><div><strong>40+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
 <div class="kpi-row" style="margin-top:18px"><div><strong>IT + OT</strong><span>one connected register</span></div><div><strong>0</strong><span>code to add a framework</span></div></div>
 <div style="height:18px"></div>{chips(["SaaS", "On-premises", "Tenant-isolated", "SSO & audit trail"], "red")}<div style="height:10px"></div>{chips(["AI features, controlled by you"], "cyan")}'''
     hero = page_hero(d, crumbs, "Xploit GRC · Governance, risk &amp; compliance", "Govern risk. Ensure compliance. Stay secure.",
@@ -178,7 +178,7 @@ def grc():
 <ol class="steps-mini">
 <li><span><strong>Explore the dashboard</strong>Walk through the CISO dashboard, registers and day-to-day functionality.</span></li>
 <li><span><strong>Evaluate risk &amp; compliance</strong>Score risks, run compliance assessments and review gaps.</span></li>
-<li><span><strong>Review frameworks</strong>Browse the 38+ standards in the library, or import your own.</span></li>
+<li><span><strong>Review frameworks</strong>Browse the 40+ standards in the library, or import your own.</span></li>
 <li><span><strong>Evaluate the AI features</strong>See how the AI capabilities work, and how your administrators control them.</span></li>
 <li><span><strong>Try evidence &amp; remediation</strong>Attach evidence once, reuse it, and track remediation to closure.</span></li>
 </ol>
@@ -193,7 +193,7 @@ def grc():
         ("grc-checklist-focus", "Checklist focus mode", "Run a checklist in minutes, not hours.", "Pick any of 80 checklists, run it against a PLC, server, vendor or process, and answer one item at a time with Pass, Fail or N/A, keyboard shortcuts included.", ["Run against assets, vendors or processes", "Evidence notes on every answer", "Failures become assigned tasks"]),
         ("grc-task-board", "Task board", "Remediation everyone can see.", "Create, assign and drag tasks across a Kanban board. Findings, risk treatments and audit actions all land in one place.", ["Assign to anyone with due dates", "Closure notes & approval", "Overdue tracking on the dashboard"]),
         ("grc-approval-workflows", "Approval workflows", "Multi-step approvals, built visually.", "Design approval chains for policies, risk acceptance, task closure, DPIAs and BIAs, by role, named user, owner or BU manager.", ["Conditions by risk level, type or domain", "Progress stepper on every record", "Full audit trail of every decision"]),
-        ("grc-framework-library", "Framework library", "38+ frameworks, ready when you are.", "Start assessments from the central library (ISO, NIST, NCA ECC and OTCC, SACS-002, SOC 2, CMMC and more) or import and version your own.", ["Filter by collection, region and industry", "Duplicate and customize any framework", "Excel, CSV, JSON, XML, Word and PDF import"]),
+        ("grc-framework-library", "Framework library", "40+ frameworks, ready when you are.", "Start assessments from the central library (ISO, NIST, NCA ECC and OTCC, SACS-002, SOC 2, CMMC, Dubai VARA, ADGM and more) or import and version your own.", ["Filter by collection, region and industry", "Duplicate and customize any framework", "Excel, CSV, JSON, XML, Word and PDF import"]),
     ]
     tour_html = ""
     for i, (img, lab, h, p, li) in enumerate(tour):
@@ -214,14 +214,14 @@ def grc():
                ("Governance & Policy Management", "A living policy library with real accountability.", ["Central policy repository", "Create, review and manage policies", "Version control & approval workflows", "Acknowledgment tracking"]),
                ("Risk Management", "Clear, defensible scoring from identification to treatment.", ["Cybersecurity risk register", "Identification & assessment", "Inherent and residual scoring (L × I)", "Treatment plans, owners & tracking"]),
                ("Compliance Management", "Assess once, see gaps instantly, prove it with evidence.", ["Centralized compliance monitoring", "Control & requirement assessment", "Gap identification", "Evidence collection & status tracking"]),
-               ("Framework Management", "Built-in library, multi-format import, or build your own, fully versioned.", ["38+ frameworks out of the box", "Version control & comparison", "Publish / unpublish per framework", "Add new standards without code"]),
+               ("Framework Management", "Built-in library, multi-format import, or build your own, fully versioned.", ["40+ frameworks out of the box", "Version control & comparison", "Publish / unpublish per framework", "Add new standards without code"]),
                ("Asset Management", "An IT and OT inventory focused on what GRC needs.", ["Centralized asset inventory", "Ownership & classification", "CIA ratings & business criticality", "RTO / RPO tracking"]),
                ("Findings & Remediation", "One action engine across audits, risks, gaps and vendors.", ["Central findings register", "Assign corrective actions", "Priorities, deadlines & task board", "Progress tracking & accountability"]),
                ("Audit Management", "Plan, execute and close audits in one workspace.", ["Internal & external audits", "Audit planning & scope", "Evidence management", "Findings & corrective actions"]),
                ("Third-Party Risk Management", "Know which suppliers can hurt you, and act on it.", ["Vendor security assessments", "Supplier risk tracking", "Configurable questionnaires", "Third-party compliance monitoring"])]
     mod_html = "".join(f'<div class="card reveal"><span class="eyebrow" style="margin-bottom:10px">{i+1:02d}</span><h3>{esc(t)}</h3><p style="margin-bottom:14px">{esc(s)}</p>{checks([esc(x) for x in li])}</div>' for i, (t, s, li) in enumerate(modules))
     fws = [("International Standards", ["ISO/IEC 27001:2022", "ISO/IEC 27002:2022", "ISO/IEC 27005", "ISO/IEC 42001", "ISO 22301", "ISO 31000"]),
-           ("Cybersecurity Frameworks", ["NIST CSF 2.0", "NIST SP 800-53", "CIS Controls v8.1", "COBIT 2019", "MITRE ATT&CK", "NCA ECC", "SAMA CSF"]),
+           ("Cybersecurity & Financial Regulation", ["NIST CSF 2.0", "NIST SP 800-53", "CIS Controls v8.1", "COBIT 2019", "MITRE ATT&CK", "NCA ECC", "SAMA CSF", "Dubai VARA", "ADGM"]),
            ("Privacy & Data Protection", ["GDPR", "ISO/IEC 27701", "HIPAA Security Rule", "UAE PDPL", "Saudi PDPL"]),
            ("Cloud & Service Compliance", ["SOC 2", "PCI DSS 4.0.1", "ISO/IEC 27017", "ISO/IEC 27018", "CSA CCM v4"]),
            ("Industrial & OT Cybersecurity", ["IEC 62443", "NCA OTCC", "Aramco SACS-002", "NIST SP 800-82", "NERC CIP"]),
@@ -248,7 +248,7 @@ def grc():
 {card("clipboard", "Simplified compliance", "Assess requirements, attach evidence, close gaps, fast.")}
 {card("network", "Integrated risk", "Risks linked to assets, controls, vendors and findings.")}
 {card("refresh", "Continuous improvement", "Recurring assessments, KPIs and KRIs that show progress.")}
-{card("layers", "Multi-framework", "ISO, NIST, NCA, SOC 2, CMMC and IEC 62443 side by side.")}
+{card("layers", "Multi-framework", "ISO, NIST, NCA, SOC 2, CMMC, IEC 62443, Dubai VARA and ADGM side by side.")}
 {card("chart", "Actionable insights", "Role-based dashboards and executive reports in one click.")}
 </div>
 <div style="margin-top:56px">{shot(d, "grc-dashboard", "Xploit GRC CISO dashboard with posture index, compliance progress by framework and risk exposure", "Xploit GRC, CISO dashboard. Real screens, no mock-ups.", w=1100, h=687)}</div>
@@ -352,7 +352,7 @@ def grc():
 <p class="note">Prices in USD, billed annually, excluding VAT. AED amounts are approximate.</p>
 </div></section>
 ''' + other_products(d, "xploit-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how Xploit GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=xploit-grc"), ("See pricing", "products/xploit-grc/#pricing")) + sticky_cta("Xploit GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
-    desc = "Xploit GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 38+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
+    desc = "Xploit GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 40+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "4900", "highPrice": "34900", "description": "Annual subscription by number of editing users"}
     return path, page(d, path, "Xploit GRC: GRC Software, SaaS & On-Prem", desc, body, "sp",
                       prod_ld("Xploit GRC", desc, path, "BusinessApplication", offers, "Web, On-premises"), crumbs,
@@ -530,7 +530,7 @@ def products_hub():
                      f'<h3>Portfolio</h3>{checks(["SafeMind: awareness SaaS", "Xploit GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
     blocks = [
         ("safemind", "SafeMind", "Security awareness SaaS", "Microlearning, unlimited phishing simulations, AI-powered learning journeys, reporting and Microsoft Teams and Slack tips.", "safemind-admin-overview", 938, 406),
-        ("xploit-grc", "Xploit GRC", "Governance, risk &amp; compliance platform", "38+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
+        ("xploit-grc", "Xploit GRC", "Governance, risk &amp; compliance platform", "40+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
         ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit &amp; compliance", "Automated firewall audits with CVE detection, risky-rule analysis, compliance scoring against NIST SP 800-53 and PCI DSS, and evidence-backed remediation.", "xfsa-executive-summary", 1000, 1089),
         ("scada-simulator", "SCADA Simulator", "OT awareness &amp; testing platform", "Authentic PLCs, Level 0 devices and a miniature plant replica for hands-on training and attack testing.", "scada-plc-level0", 1000, 673),
         ("ot-attack-scenarios", "OT Cyber Attack Scenarios", "Free OT awareness range", "Ten browser-based OT/ICS incident scenarios with XP, levels and a certification exam. Free.", None, 0, 0),
