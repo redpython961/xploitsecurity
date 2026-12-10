@@ -162,9 +162,9 @@ def grc():
     side = f'''<h3>At a glance</h3>
 <div class="kpi-row" style="margin-top:6px"><div><strong>38+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
 <div class="kpi-row" style="margin-top:18px"><div><strong>IT + OT</strong><span>one connected register</span></div><div><strong>0</strong><span>code to add a framework</span></div></div>
-<div style="height:18px"></div>{chips(["SaaS", "On-premises", "Tenant-isolated", "SSO & audit trail"], "red")}'''
+<div style="height:18px"></div>{chips(["SaaS", "On-premises", "Tenant-isolated", "SSO & audit trail"], "red")}<div style="height:10px"></div>{chips(["AI features, controlled by you"], "cyan")}'''
     hero = page_hero(d, crumbs, "Xploit GRC · Governance, risk &amp; compliance", "Govern risk. Ensure compliance. Stay secure.",
-                     "A smarter, simpler way to manage cybersecurity governance, risk, compliance and security frameworks from one centralized platform, available as SaaS or deployed on-premises.", btns, side)
+                     "A smarter, simpler way to manage cybersecurity governance, risk, compliance and security frameworks from one centralized platform, with optional AI features that your organization controls. Available as SaaS or deployed on-premises.", btns, side)
     hero = hero.replace('<span class="eyebrow ">Xploit GRC', '<a class="hero-offer" href="#poc"><b>POC</b> Evaluate Xploit GRC on your own program →</a><br><span class="eyebrow ">Xploit GRC', 1)
     grc_form = lead_form("grc-poc", "Proof of Concept (POC) request", "Xploit GRC", "Request a GRC POC",
                          "Tell us about your program and we'll prepare a proof of concept.", "Request a GRC POC",
@@ -179,6 +179,7 @@ def grc():
 <li><span><strong>Explore the dashboard</strong>Walk through the CISO dashboard, registers and day-to-day functionality.</span></li>
 <li><span><strong>Evaluate risk &amp; compliance</strong>Score risks, run compliance assessments and review gaps.</span></li>
 <li><span><strong>Review frameworks</strong>Browse the 38+ standards in the library, or import your own.</span></li>
+<li><span><strong>Evaluate the AI features</strong>See how the AI capabilities work, and how your administrators control them.</span></li>
 <li><span><strong>Try evidence &amp; remediation</strong>Attach evidence once, reuse it, and track remediation to closure.</span></li>
 </ol>
 <div class="trust-row"><span>{icon("check")}SaaS or on-premises</span><span>{icon("check")}Your frameworks</span><span>{icon("check")}Guided by GRC practitioners</span></div>
@@ -254,6 +255,18 @@ def grc():
 </div></section>
 
 {grc_poc}
+<section class="section" id="ai"><div class="container"><div class="split">
+<div class="reveal"><span class="eyebrow cyan">AI features · client-controlled</span>
+<h2>AI that works for your GRC team, on your terms.</h2>
+<p class="lead">Xploit GRC includes AI features that help your team move faster. They're optional, and your organization decides whether and how they're used.</p>
+{checks(["Your administrators decide whether AI features are enabled", "Use AI where it helps, keep it switched off where your policies require", "People stay accountable: every decision, approval and record remains with your team", "Aligns with your own AI governance, data-protection and regulatory requirements"], "cyan")}
+<div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" href="#poc">See the AI features in a POC</a></div></div>
+<div class="grid grid-2">
+{card("settings", "You decide", "AI is a capability you choose to use, not a requirement. Turn it on when it fits your program.", cyan=True)}
+{card("lock", "Your data, your rules", "Use AI in line with your data-classification, privacy and residency policies.", cyan=True)}
+{card("user-check", "Human in control", "AI assists your team; ownership, approvals and the audit trail stay with your people.", cyan=True)}
+{card("scale", "Governance-ready", "Supports organizations adopting AI responsibly under frameworks such as ISO/IEC 42001, which is in the Xploit GRC library.", cyan=True)}
+</div></div></div></section>
 <section class="section section-alt"><div class="container">
 {section_head("Deployment", "Your platform, your way.", "Choose the deployment model that fits your security, data-residency and operational requirements. Every option runs the same full platform.")}
 <div class="grid grid-2">
@@ -339,11 +352,11 @@ def grc():
 <p class="note">Prices in USD, billed annually, excluding VAT. AED amounts are approximate.</p>
 </div></section>
 ''' + other_products(d, "xploit-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how Xploit GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=xploit-grc"), ("See pricing", "products/xploit-grc/#pricing")) + sticky_cta("Xploit GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
-    desc = "Xploit GRC is cybersecurity GRC software, available as SaaS or on-premises: risk registers, compliance and control assessments, 38+ frameworks, audits, evidence, IT/OT assets, policies and executive dashboards."
+    desc = "Xploit GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 38+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "4900", "highPrice": "34900", "description": "Annual subscription by number of editing users"}
     return path, page(d, path, "Xploit GRC: GRC Software, SaaS & On-Prem", desc, body, "sp",
                       prod_ld("Xploit GRC", desc, path, "BusinessApplication", offers, "Web, On-premises"), crumbs,
-                      keywords="Cybersecurity GRC Software, GRC platform, risk register, compliance management software, ISO 27001 software, NCA ECC compliance, IEC 62443, on-premises GRC")
+                      keywords="Cybersecurity GRC Software, AI GRC software, GRC platform, risk register, compliance management software, ISO 27001 software, NCA ECC compliance, IEC 62443, on-premises GRC")
 
 # ---------------------------------------------------------------------------
 def scenarios():
@@ -517,7 +530,7 @@ def products_hub():
                      f'<h3>Portfolio</h3>{checks(["SafeMind: awareness SaaS", "Xploit GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
     blocks = [
         ("safemind", "SafeMind", "Security awareness SaaS", "Microlearning, unlimited phishing simulations, AI-powered learning journeys, reporting and Microsoft Teams and Slack tips.", "safemind-admin-overview", 938, 406),
-        ("xploit-grc", "Xploit GRC", "Governance, risk &amp; compliance platform", "38+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards. SaaS or on-premises.", "grc-dashboard", 1100, 687),
+        ("xploit-grc", "Xploit GRC", "Governance, risk &amp; compliance platform", "38+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
         ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit &amp; compliance", "Automated firewall audits with CVE detection, risky-rule analysis, compliance scoring against NIST SP 800-53 and PCI DSS, and evidence-backed remediation.", "xfsa-executive-summary", 1000, 1089),
         ("scada-simulator", "SCADA Simulator", "OT awareness &amp; testing platform", "Authentic PLCs, Level 0 devices and a miniature plant replica for hands-on training and attack testing.", "scada-plc-level0", 1000, 673),
         ("ot-attack-scenarios", "OT Cyber Attack Scenarios", "Free OT awareness range", "Ten browser-based OT/ICS incident scenarios with XP, levels and a certification exam. Free.", None, 0, 0),

@@ -149,7 +149,7 @@ def home():
         <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">Explore</a></div></div></article>
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/grc-dashboard.webp")}" alt="Xploit GRC CISO dashboard" width="1100" height="687" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Proof of Concept · SaaS or on-premises</span><h3>Xploit GRC</h3>
-        <p>Governance, risk and compliance in one platform: 38+ frameworks, risk registers, audits, evidence and IT/OT assets.</p>
+        <p>Governance, risk and compliance in one platform: 38+ frameworks, risk registers, audits, evidence, IT/OT assets and optional AI features you control.</p>
         <div class="btn-row"><a class="btn btn-primary" href="{r("products/xploit-grc/")}#poc">Request a GRC POC</a><a class="btn btn-ghost" href="{r("products/xploit-grc/")}">Explore</a></div></div></article>
     </div>
     <div class="divider"></div>
