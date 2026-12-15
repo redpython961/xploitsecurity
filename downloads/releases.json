@@ -1,10 +1,10 @@
 {
-  "_help": "Edit this file to publish a release. Newest release first. Each release lists its download packages (MSI, ZIP). Use only https://downloads.xploit-security.com/ links. SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash",
+  "_help": "Edit this file to publish a release. Newest release first. Each release lists its download packages (MSI, ZIP). Use only https://downloads.xploit-security.com/ links. SHA-256 in PowerShell: (Get-FileHash .\\XploitFSA-2.2.0-x64.msi -Algorithm SHA256).Hash",
   "releases": [
     {
       "product": "Xploit Firewall Security Analyzer",
-      "version": "2.1.9",
-      "released": "2026-12-05",
+      "version": "2.2.0",
+      "released": "2026-12-15",
       "platform": "Windows 64-bit (x64)",
       "notes": [],
       "packages": [
@@ -13,20 +13,20 @@
           "label": "MSI installer",
           "recommended": true,
           "description": "Standard Windows installer. Recommended for most users.",
-          "file": "XploitFSA-2.1.9-x64.msi",
-          "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.msi",
-          "size_mb": 56.3,
-          "sha256": "ee0624290a3d55023e36ac54e99e80d87396941aff29f406bd6c966b06cb2597"
+          "file": "XploitFSA-2.2.0-x64.msi",
+          "url": "https://downloads.xploit-security.com/XploitFSA-2.2.0-x64.msi",
+          "size_mb": 67.3,
+          "sha256": "c393e523698297409a6a89840f03e9ad0de9f5a4916cb83aa1f609e8e3c65555"
         },
         {
           "format": "ZIP",
           "label": "ZIP archive",
           "recommended": false,
           "description": "The same release as a ZIP archive, for networks or browsers that block .msi downloads. Extract it before installing.",
-          "file": "XploitFSA-2.1.9-x64.zip",
-          "url": "https://downloads.xploit-security.com/XploitFSA-2.1.9-x64.zip",
-          "size_mb": 55.3,
-          "sha256": "eb11c508ca91ff553a51f0eea3badf3a0c783ceda2bb2af843b531a731b901ca"
+          "file": "XploitFSA-2.2.0-x64.zip",
+          "url": "https://downloads.xploit-security.com/XploitFSA-2.2.0-x64.zip",
+          "size_mb": 65.8,
+          "sha256": "f8b07efd5b2c15f2f12ba955f57d723d96ba73fc29d32b1ae2529baefbaf4ecd"
         }
       ]
     }
@@ -35,10 +35,10 @@
     {
       "title": "XFSA Desktop End User Manual",
       "description": "Installation, activation, running assessments and understanding your reports.",
-      "version": "1.0",
-      "file": "XFSA_Desktop_End_User_Manual_v1.0.pdf",
-      "url": "https://downloads.xploit-security.com/XFSA_Desktop_End_User_Manual_v1.0.pdf",
-      "size_mb": 10.8,
+      "version": "1.1",
+      "file": "XFSA_Desktop_End_User_Manual_v1.1_2.pdf",
+      "url": "https://downloads.xploit-security.com/XFSA_Desktop_End_User_Manual_v1.1_2.pdf",
+      "size_mb": 11.6,
       "format": "PDF"
     }
   ]
