@@ -396,8 +396,10 @@ def datasheet_btn(slug, label="Data sheet (PDF)"):
 
 def datasheet_band(slug, name):
     t, u, mb, blurb = DATASHEETS[slug]
-    return f'''<section class="section" id="datasheet" style="padding-top:0"><div class="container"><div class="dl-doc reveal">
+    return f'''<section class="section-datasheet" id="datasheet" aria-labelledby="datasheet-h"><div class="container">
+<span class="eyebrow">Data sheet</span>
+<div class="dl-doc reveal">
 <div class="dl-doc-ico">PDF</div>
-<div class="dl-doc-body"><h3>{t}</h3><p>{blurb}</p><span class="dl-doc-meta">PDF · {mb} MB · share it with your team</span></div>
+<div class="dl-doc-body"><h3 id="datasheet-h">{t}</h3><p>{blurb}</p><span class="dl-doc-meta">PDF · {mb} MB · share it with your team</span></div>
 <div class="dl-doc-actions"><a class="btn btn-primary" href="{u}" target="_blank" rel="noopener" data-datasheet="{slug}">{icon("file")} View &amp; download</a></div>
 </div></div></section>'''

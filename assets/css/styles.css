@@ -648,3 +648,8 @@ pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius
 .dl-pkg .dl-hash code { min-width: 0; font-size: .74rem; }
 .dl-get { margin-top: auto; width: 100%; }
 @media (max-width: 760px) { .dl-pkgs { grid-template-columns: 1fr; } }
+
+/* Product data sheet band */
+.section-datasheet { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.section-datasheet .eyebrow { display: inline-flex; margin-bottom: 18px; }
+@media (max-width: 640px) { .section-datasheet { padding: 56px 0; } }
