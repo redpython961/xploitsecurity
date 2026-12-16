@@ -73,7 +73,7 @@ def xfsa():
     path = "products/firewall-security-analyzer/"
     crumbs = [("Products", "products/"), ("Xploit Firewall Security Analyzer", path)]
     btns = (f'<a class="btn btn-primary" href="#free-trial">Request a Free Trial {icon("arrow")}</a>'
-            f'<a class="btn btn-ghost" href="#pricing">See licensing &amp; pricing</a>')
+            f'<a class="btn btn-ghost" href="#pricing">See licensing &amp; pricing</a>' + datasheet_btn("firewall-security-analyzer"))
     side = f"""<h3>Sample assessment</h3>
 <div class="kpi-row" style="margin-top:4px"><div><strong class="text-red">10.0</strong><span>risk score / 10</span></div><div><strong>48</strong><span>findings</span></div><div><strong class="text-red">9 / 8</strong><span>critical / high</span></div></div>
 <div style="height:16px"></div>{chips(["NIST SP 800-53 Rev. 5", "PCI DSS 4.0.1", "Xploit Firewall Baseline", "Vendor hardening"], "red")}
@@ -217,6 +217,7 @@ def xfsa():
 <p class="note">Vendor support: Fortinet FortiGate configurations are fully supported today. Contact us about other firewall platforms. Prefer a done-for-you review? Our <a class="text-red" href="{url(d, "services/security-assessments-audits/")}">security assessments</a> team can run XFSA for you.</p>
 </div></section>
 """
+    body += datasheet_band("firewall-security-analyzer", "XFSA")
     body += other_products(d, "firewall-security-analyzer")
     body += f"""<section class="section"><div class="container"><div class="cta-band reveal">
 <span class="eyebrow">Free trial</span><h2>Find the gaps in your firewall before attackers do.</h2>

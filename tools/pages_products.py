@@ -17,7 +17,7 @@ def safemind():
     d = 2
     path = "products/safemind/"
     crumbs = [("Products", "products/"), ("SafeMind", path)]
-    btns = f'<a class="btn btn-primary" href="#poc">Request a SafeMind POC {icon("arrow")}</a><a class="btn btn-ghost" href="#pricing">See pricing</a>'
+    btns = f'<a class="btn btn-primary" href="#poc">Request a SafeMind POC {icon("arrow")}</a><a class="btn btn-ghost" href="#pricing">See pricing</a>' + datasheet_btn("safemind")
     side = '''<h3>Demo inbox</h3>
 <div style="border:1px solid var(--line-2);border-radius:12px;padding:16px;background:var(--bg-2)">
 <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--text-3)"><span>IT Helpdesk</span><span>09:41</span></div>
@@ -146,7 +146,7 @@ def safemind():
 <div style="height:20px"></div>
 {checks(["Organizations with over 5,000 users receive a customized quotation", "10% discount for 3-year contracts", "Onboarding support included", "Add your own awareness content, tailored to your policies and regulations"])}
 </div></div></div></section>
-''' + other_products(d, "safemind") + cta_band(d, "Find out who would click before an attacker does.", "Arrange a SafeMind Proof of Concept and see how your workforce responds, before you commit.", ("Request a SafeMind POC", "contact/?type=poc&interest=safemind"), ("See pricing", "products/safemind/#pricing")) + sticky_cta("SafeMind: pilot it with your own team", "Request a SafeMind POC", "#poc")
+''' + datasheet_band("safemind", "SafeMind") + other_products(d, "safemind") + cta_band(d, "Find out who would click before an attacker does.", "Arrange a SafeMind Proof of Concept and see how your workforce responds, before you commit.", ("Request a SafeMind POC", "contact/?type=poc&interest=safemind"), ("See pricing", "products/safemind/#pricing")) + sticky_cta("SafeMind: pilot it with your own team", "Request a SafeMind POC", "#poc")
     desc = "SafeMind is a cybersecurity awareness SaaS platform: 100+ microlearning lessons, unlimited realistic phishing simulations, AI-powered learning journeys, reporting, and tips in Microsoft Teams and Slack."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "1.80", "highPrice": "3.40", "description": "Per user per month, 12-month commitment"}
     return path, page(d, path, "SafeMind: Security Awareness Training SaaS", desc, body, "sp",
@@ -158,7 +158,7 @@ def grc():
     d = 2
     path = "products/xploit-grc/"
     crumbs = [("Products", "products/"), ("Xploit GRC", path)]
-    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">Discover features</a>'
+    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">Discover features</a>' + datasheet_btn("xploit-grc")
     side = f'''<h3>At a glance</h3>
 <div class="kpi-row" style="margin-top:6px"><div><strong>40+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
 <div class="kpi-row" style="margin-top:18px"><div><strong>IT + OT</strong><span>one connected register</span></div><div><strong>0</strong><span>code to add a framework</span></div></div>
@@ -351,7 +351,7 @@ def grc():
 </div>
 <p class="note">Prices in USD, billed annually, excluding VAT. AED amounts are approximate.</p>
 </div></section>
-''' + other_products(d, "xploit-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how Xploit GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=xploit-grc"), ("See pricing", "products/xploit-grc/#pricing")) + sticky_cta("Xploit GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
+''' + datasheet_band("xploit-grc", "Xploit GRC") + other_products(d, "xploit-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how Xploit GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=xploit-grc"), ("See pricing", "products/xploit-grc/#pricing")) + sticky_cta("Xploit GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
     desc = "Xploit GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 40+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "4900", "highPrice": "34900", "description": "Annual subscription by number of editing users"}
     return path, page(d, path, "Xploit GRC: GRC Software, SaaS & On-Prem", desc, body, "sp",
@@ -543,7 +543,7 @@ def products_hub():
                   "xploit-grc": ("Request a GRC POC", url(d, "products/xploit-grc/") + "#poc"),
                   "scada-simulator": ("Request a demo", url(d, "contact/?type=demo&interest=scada-simulator"))}
         primary = f'<a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Explore Free OT Attack Scenarios {icon("external")}</a>' if s == "ot-attack-scenarios" else f'<a class="btn btn-primary" href="{offers[s][1]}">{offers[s][0]}</a>'
-        out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">Learn more {icon("arrow")}</a>{primary}</div></div>{vis}</div>'''
+        out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">Learn more {icon("arrow")}</a>{primary}{datasheet_btn(s) if s in DATASHEETS else ""}</div></div>{vis}</div>'''
     body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind or Xploit GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Xploit Security products",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": abs_url(f"products/{s}/")} for i, (s, n, _, _, _) in enumerate(PRODUCTS)]}

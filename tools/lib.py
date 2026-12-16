@@ -378,3 +378,26 @@ def zshot(depth, name, alt, caption, group, w, h, chip=None, frame=True, cls="")
     img = f'<img src="{url(depth, "assets/img/products/"+name+".webp")}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async" data-zoom="{group}">'
     inner = f'<div class="shot-frame"><div class="bar"><i></i><i></i><i></i></div>{img}</div>' if frame else f'<div class="shot">{img}</div>'
     return f'<figure class="reveal {cls}">{inner}<figcaption>{chiphtml}{esc(caption)}</figcaption></figure>'
+
+
+# ---- Product data sheets (hosted on Cloudflare R2, custom domain only) ----
+DATASHEETS = {
+    "safemind": ("SafeMind data sheet", "https://downloads.xploit-security.com/SafeMind-Data-Sheet.pdf", 0.9,
+                 "A two-minute overview of SafeMind: microlearning, phishing simulations, Teams and Slack tips, reporting and pricing tiers."),
+    "xploit-grc": ("Xploit GRC data sheet", "https://downloads.xploit-security.com/Xploit%20GRC%20data%20sheet.pdf", 1.3,
+                   "Features, supported frameworks, AI features you control, and SaaS or on-premises deployment options."),
+    "firewall-security-analyzer": ("XFSA data sheet", "https://downloads.xploit-security.com/XFSA%20Data%20Sheet.pdf", 1.7,
+                                   "Audit domains, compliance frameworks, reporting, deployment and licensing for Xploit Firewall Security Analyzer."),
+}
+
+def datasheet_btn(slug, label="Data sheet (PDF)"):
+    t, u, mb, _ = DATASHEETS[slug]
+    return f'<a class="btn btn-ghost" href="{u}" target="_blank" rel="noopener" data-datasheet="{slug}" aria-label="{t}, PDF, {mb} MB, opens in a new tab">{icon("file")} {label}</a>'
+
+def datasheet_band(slug, name):
+    t, u, mb, blurb = DATASHEETS[slug]
+    return f'''<section class="section" id="datasheet" style="padding-top:0"><div class="container"><div class="dl-doc reveal">
+<div class="dl-doc-ico">PDF</div>
+<div class="dl-doc-body"><h3>{t}</h3><p>{blurb}</p><span class="dl-doc-meta">PDF · {mb} MB · share it with your team</span></div>
+<div class="dl-doc-actions"><a class="btn btn-primary" href="{u}" target="_blank" rel="noopener" data-datasheet="{slug}">{icon("file")} View &amp; download</a></div>
+</div></div></section>'''

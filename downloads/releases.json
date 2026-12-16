@@ -40,6 +40,15 @@
       "url": "https://downloads.xploit-security.com/XFSA_Desktop_End_User_Manual_v1.1_2.pdf",
       "size_mb": 11.6,
       "format": "PDF"
+    },
+    {
+      "title": "XFSA Data Sheet",
+      "description": "Product overview: audit domains, compliance frameworks, reporting and licensing.",
+      "version": "",
+      "file": "XFSA Data Sheet.pdf",
+      "url": "https://downloads.xploit-security.com/XFSA%20Data%20Sheet.pdf",
+      "size_mb": 1.7,
+      "format": "PDF"
     }
   ]
 }
