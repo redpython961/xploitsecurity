@@ -174,6 +174,27 @@ def header(depth, active):
   </div>
 </header>'''
 
+LINKEDIN_INSIGHT = r'''
+<!-- LinkedIn Insight Tag -->
+<script type="text/javascript">
+_linkedin_partner_id = "11551761";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=11551761&fmt=gif" />
+</noscript>
+<!-- End LinkedIn Insight Tag -->'''
+
 def footer(depth):
     r = lambda p: url(depth, p)
     svc = "".join(f'<li><a href="{r("services/"+s+"/")}">{esc(n)}</a></li>' for s, n, d, ic in SERVICES)
@@ -272,6 +293,7 @@ def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots
 {body}
 </main>
 {footer(depth)}
+{LINKEDIN_INSIGHT}
 <script src="{r}assets/js/main.js" defer></script>
 </body>
 </html>
