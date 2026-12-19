@@ -1,13 +1,13 @@
 from lib import *
 
 def service_ld(name, desc, path, types):
-    return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc, "serviceType": types,
+    return {"@context": "https://schema.org", "@type": "Service", "@id": abs_url(path) + "#service", "name": name, "description": desc, "serviceType": types,
             "provider": {"@id": SITE["domain"] + "/#org"}, "areaServed": ["AE", "SA", "Worldwide"], "url": abs_url(path)}
 
 def related(d, exclude):
     items = [(s, n, ds, ic) for s, n, ds, ic in SERVICES if s != exclude][:3]
     cards = "".join(card(ic, esc(n), esc(ds), url(d, f"services/{s}/")) for s, n, ds, ic in items)
-    return f'<section class="section section-alt"><div class="container">{section_head("Related services", "Explore more ways we help.")}<div class="grid grid-3">{cards}</div></div></section>'
+    return f'<section class="section section-alt"><div class="container">{section_head("Related services", "More ways we can help.")}<div class="grid grid-3">{cards}</div></div></section>'
 
 def svc_page(slug, name, title, desc, kw, eyebrow, h1, lead, side, body_html, ot=False):
     d = 2
@@ -270,12 +270,12 @@ def services_hub():
                    ("graduation", "Cybersecurity awareness and training")]
     cards = "".join(card(ic, esc(n), esc(ds), url(d, f"services/{s}/")) for s, n, ds, ic in SERVICES)
     disc = "".join(f'<div class="industry reveal">{icon(ic)}{esc(n)}</div>' for ic, n in disciplines)
-    btns = f'<a class="btn btn-primary" href="{url(d, "contact/?type=consulting")}">Request a Consultation {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "products/")}">View products</a>'
+    btns = f'<a class="btn btn-primary" href="{url(d, "contact/?type=consulting")}">Request a Consultation {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "products/")}">View cybersecurity products</a>'
     side = f'<h3>Frameworks covered</h3>{chips(["ISO 27001", "NIST", "PCI DSS", "GDPR", "SOC 2", "CMMC", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "VARA", "DIFC", "IEC 62443"], "red")}'
     body = page_hero(d, crumbs, "Cybersecurity services", "IT and OT cybersecurity services that strengthen resilience.",
                      "We deliver innovative, proactive and trusted services that protect critical infrastructure, enterprise applications and government organizations, designed to strengthen digital resilience and compliance in an evolving threat landscape.", btns, side)
     body += f'''<section class="section"><div class="container">{section_head("Our services", "Choose where to start.")}<div class="grid grid-3">{cards}</div></div></section>
-<section class="section section-alt"><div class="container">{section_head("Seven disciplines, one security partner", "End-to-end coverage, from assessment to remediation to ongoing advisory.")}
+<section class="section section-alt"><div class="container">{section_head("One security partner across every discipline", "End-to-end coverage, from assessment to remediation to ongoing advisory.")}
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{disc}</div></div></section>'''
     body += cta_band(d, "Not sure which service you need?", "Describe your challenge and we'll recommend the right starting point: an assessment, a compliance program or ongoing vCISO support.", ("Request a Consultation", "contact/?type=consulting"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Xploit Security cybersecurity services",

@@ -1,5 +1,7 @@
 """Shared layout, components and icons for the Xploit Security static site generator."""
-import json, html
+import json, html, re
+
+from seo import META as SEO_META, SOCIAL_PROFILES, LINK_LABELS
 
 SITE = {
     "name": "Xploit Security",
@@ -233,27 +235,41 @@ def footer(depth):
 <a class="wa-float" href="{SITE["wa"]}" target="_blank" rel="noopener" aria-label="Chat with Xploit Security on WhatsApp">{WA_SVG}</a>'''
 
 ORG_LD = {
-    "@context": "https://schema.org", "@type": "Organization", "@id": SITE["domain"] + "/#org",
+    "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": SITE["domain"] + "/#org",
     "name": "Xploit Security", "legalName": "Xploit Cyber Security Services", "url": SITE["domain"] + "/",
-    "logo": SITE["domain"] + "/assets/img/brand/icon-512.png", "email": SITE["email"],
+    "description": "IT and OT cybersecurity consulting, vCISO, compliance and security platforms (SafeMind, Xploit GRC, Xploit Firewall Security Analyzer, SCADA Simulator), headquartered in Dubai, UAE.",
+    "logo": {"@type": "ImageObject", "@id": SITE["domain"] + "/#logo", "url": SITE["domain"] + "/assets/img/brand/icon-512.png", "width": 512, "height": 512},
+    "image": SITE["domain"] + SITE["og_image"],
+    "email": SITE["email"], "telephone": "+1-407-307-4965",
     "slogan": SITE["tagline"],
     "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"},
+    "areaServed": [{"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Saudi Arabia"}, "Worldwide"],
+    "knowsAbout": ["IT cybersecurity", "OT and industrial cybersecurity", "IEC 62443", "Virtual CISO (vCISO)", "ISO 27001", "SOC 2", "CMMC", "Penetration testing", "Security awareness", "Governance, risk and compliance"],
     "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": SITE["email"], "telephone": "+1-407-307-4965", "availableLanguage": ["English", "Arabic"]}],
-    "sameAs": [SITE["academy"]],
+    "sameAs": [u for u in [SITE["academy"]] + SOCIAL_PROFILES if u],
 }
 
 def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots="index,follow", keywords=""):
     r = rel(depth)
     canon = abs_url(path)
+    if path in SEO_META:
+        t_ov, d_ov = SEO_META[path]
+        title = t_ov or title
+        desc = d_ov
     lds = [ORG_LD]
     if crumbs:
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE["domain"] + "/"}]
         for i, (n, p) in enumerate(crumbs, start=2):
             items.append({"@type": "ListItem", "position": i, "name": n, "item": abs_url(p)})
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
-    if ld:
-        lds.extend(ld if isinstance(ld, list) else [ld])
+    for x in (ld if isinstance(ld, list) else [ld] if ld else []):
+        if x.get("@id") == ORG_LD["@id"]:
+            lds[0] = x          # page supplies a richer Organization node
+        else:
+            lds.append(x)
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    hreflang = (f'\n<link rel="alternate" hreflang="en" href="{canon}">\n<link rel="alternate" hreflang="x-default" href="{canon}">'
+                if robots.startswith("index") else "")
     full_title = title if "Xploit Security" in title else f"{title} | Xploit Security"
     kw = f'\n<meta name="keywords" content="{esc(keywords)}">' if keywords else ""
     return f'''<!DOCTYPE html>
@@ -263,10 +279,11 @@ def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">{kw}
-<meta name="robots" content="{robots}">
-<link rel="canonical" href="{canon}">
+<meta name="robots" content="{robots}{", max-image-preview:large" if robots.startswith("index") else ""}">
+<link rel="canonical" href="{canon}">{hreflang}
 <meta name="theme-color" content="#07090d">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Xploit Security">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -315,7 +332,16 @@ def checks(items, cls=""):
 def chips(items, cls=""):
     return '<div class="chips">' + "".join(f'<span class="chip {cls}">{esc(i)}</span>' for i in items) + "</div>"
 
-def card(ic, title, text, href=None, cyan=False, tag=None, tagcls="", link="Learn more", extra=""):
+def link_label(href, title=""):
+    """Descriptive anchor text derived from the target page (no bare 'Learn more')."""
+    key = re.sub(r"^(\.\./)+", "", href or "").replace("index.html", "").split("#")[0].split("?")[0]
+    if key in LINK_LABELS:
+        return LINK_LABELS[key]
+    plain = re.sub(r"<[^>]+>|&amp;", lambda m: "&" if m.group(0) == "&amp;" else "", title or "").strip()
+    return f"Read about {plain}" if plain else "Read more about this service"
+
+def card(ic, title, text, href=None, cyan=False, tag=None, tagcls="", link=None, extra=""):
+    link = link or link_label(href, title)
     t = f'<span class="card-tag {tagcls}">{esc(tag)}</span>' if tag else ""
     inner = f'{t}<div class="ico {"cyan" if cyan else ""}">{icon(ic)}</div><h3>{title}</h3><p>{text}</p>{extra}'
     if href:

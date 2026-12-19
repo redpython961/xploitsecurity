@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """QA: broken internal links/assets, missing alt text, duplicate titles/descriptions, metadata presence."""
-import os, re, sys, glob, json
+import re, os, sys, glob, json
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +33,22 @@ for f in files:
     titles.setdefault(p.title,[]).append(relf); descs.setdefault(p.meta.get("description"),[]).append(relf)
     if not (10 <= len(p.title) <= 75): errors.append(f"{relf}: title length {len(p.title)}")
     d=p.meta.get("description") or ""
-    if not (70 <= len(d) <= 230): errors.append(f"{relf}: description length {len(d)}")
+    if not (70 <= len(d) <= 160): errors.append(f"{relf}: description length {len(d)} (target 110-160)")
+    raw = open(f, encoding="utf-8").read()
+    indexable = 'name="robots" content="index' in raw
+    if indexable:
+        n_h1 = len(re.findall(r"<h1[\s>]", raw))
+        if n_h1 != 1: errors.append(f"{relf}: {n_h1} H1 tags (want exactly 1)")
+        if 'hreflang="en"' not in raw or 'hreflang="x-default"' not in raw: errors.append(f"{relf}: missing hreflang")
+        if '<html lang="en"' not in raw: errors.append(f"{relf}: missing html lang")
+        if '"logo"' not in raw or '"sameAs"' not in raw: errors.append(f"{relf}: Organization JSON-LD lacks logo/sameAs")
+        for m in re.finditer(r"<a\b[^>]*>(.*?)</a>", raw, re.S):
+            txt = re.sub(r"<[^>]+>", "", m.group(1)).strip().lower()
+            if re.fullmatch(r"(learn more|read more|explore|discover|click here|view more|see more|more)", txt):
+                errors.append(f"{relf}: generic link text '{txt}'")
+        for m in re.finditer(r"<svg\b[^>]*>", raw):
+            if 'role="img"' in m.group(0) and "aria-label" not in m.group(0) and "aria-labelledby" not in m.group(0):
+                errors.append(f"{relf}: role=img SVG without accessible name")
     for blob in p.ld:
         try: json.loads(blob)
         except Exception as e: errors.append(f"{relf}: invalid JSON-LD {e}")

@@ -1,8 +1,8 @@
 """Hero illustration: enterprise IT (red) converging with industrial OT (cyan) behind a shared security core."""
 
-HERO_SVG = r'''<svg viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hv-t hv-d">
-<title id="hv-t">IT and OT convergence</title>
-<desc id="hv-d">Enterprise IT systems on the left and industrial OT systems on the right connect through a central Xploit security core.</desc>
+HERO_SVG = r'''<svg viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hv-t hv-d" aria-label="Diagram of IT and OT cybersecurity convergence, protected by Xploit Security">
+<title id="hv-t">Diagram: IT and OT cybersecurity convergence</title>
+<desc id="hv-d">Diagram showing enterprise IT systems on the left and industrial OT and SCADA systems on the right, connected and protected through a central Xploit Security core.</desc>
 <defs>
   <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ef0f0d" stop-opacity=".55"/><stop offset="1" stop-color="#ef0f0d" stop-opacity="0"/></radialGradient>
   <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a24"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>

@@ -187,3 +187,11 @@ All service and product content was migrated from the existing Xploit pages (ser
 - Put the newest release **first**. Older entries appear automatically under "Previous versions". Leave `url` empty to show "on request".
 - Get the SHA-256 in PowerShell: `(Get-FileHash .\XploitFSA-2.1.9-x64.msi -Algorithm SHA256).Hash`
 - `tools/build.py` creates `releases.json` only if it doesn't exist, so it never overwrites your edits.
+
+## SEO configuration (`tools/seo.py`)
+
+- `META`: per-page title and meta description (keep descriptions at 110 to 160 characters).
+- `SOCIAL_PROFILES`: add your real LinkedIn, TikTok, YouTube or X profile URLs here. They are published as `sameAs` in the Organization schema on every page.
+- `LINK_LABELS`: descriptive anchor text used by service and product cards.
+- Structured data: Organization + ProfessionalService (logo, address, areaServed, sameAs, service catalog on the home page), WebSite, Service per service page, SoftwareApplication per product, BreadcrumbList, FAQPage.
+- `python3 tools/check.py` fails the build on: description over 160 characters, more or fewer than one H1, missing hreflang or `lang`, generic link text ("Learn more", "Explore"), and role=img SVGs without an accessible name.

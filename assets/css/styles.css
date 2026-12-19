@@ -653,3 +653,7 @@ pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius
 .section-datasheet { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
 .section-datasheet .eyebrow { display: inline-flex; margin-bottom: 18px; }
 @media (max-width: 640px) { .section-datasheet { padding: 56px 0; } }
+
+/* SEO: keyword subtitle inside the hero H1, figure reset */
+.hero h1 .h1-sub { display: block; margin-top: 18px; font-family: var(--font); font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.45; color: var(--text-2); max-width: 34ch; }
+figure.hero-visual { margin: 0; }

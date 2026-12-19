@@ -18,14 +18,15 @@ INDUSTRIES = [("zap", "Energy & Power"), ("droplet", "Water & Wastewater"), ("fl
 def home():
     d = 0
     r = lambda p: url(d, p)
-    svc_cards = "".join(card(ic, esc(n), txt, r(f"services/{s}/")) for (s, n, _, ic), txt in zip(SERVICES, [
+    SVC_TEXT = [
         "Independent advisory, security program design, data privacy and awareness, shaped around your risks and regulators.",
         "Senior, fractional security leadership that sets strategy, owns governance and reports to your board.",
         "Penetration testing of web, mobile and IoT, plus cloud security audits across AWS, Azure and GCP.",
         "ICS/SCADA security assessments, OT penetration testing and IEC 62443-aligned programs for industrial operators.",
         "Implementation and readiness for ISO 27001, SOC 2, CMMC, PCI DSS, GDPR and Gulf frameworks such as NCA ECC and NESA.",
         "Gap assessments, internal audits and security reviews that tell you exactly where you stand and what to fix first.",
-    ]))
+    ]
+    svc_cards = "".join(card(ic, esc(n), txt, r(f"services/{s}/")) for (s, n, _, ic), txt in zip(SERVICES, SVC_TEXT))
     prod = [
         ("safemind", "graduation", "SafeMind", "Security awareness SaaS: microlearning, unlimited phishing simulations, AI-driven learning paths and tips in Microsoft Teams and Slack.", "SaaS", "saas"),
         ("xploit-grc", "layers", "Xploit GRC", "Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence and IT/OT assets. SaaS or on-premises.", "SaaS · On-prem", "saas"),
@@ -41,12 +42,12 @@ def home():
   <div class="container hero-grid">
     <div>
       <a class="hero-offer" href="{r("products/firewall-security-analyzer/")}#free-trial"><b>NEW</b> XFSA firewall analyzer: free trial available →</a><br>
-      <span class="eyebrow">IT &amp; OT Cybersecurity · Consulting · SaaS</span>
-      <h1><span class="line">Securing IT.</span><span class="line">Protecting OT.</span><span class="line grad-text">Enabling Trust.</span></h1>
+      <span class="eyebrow">Cybersecurity consulting · SaaS platforms · Dubai, UAE</span>
+      <h1><span class="line">Securing IT.</span><span class="line">Protecting OT.</span><span class="line grad-text">Enabling Trust.</span><span class="h1-sub">IT &amp; OT Cybersecurity Consulting, vCISO and IEC 62443 Compliance</span></h1>
       <p class="lead">From enterprise cybersecurity consulting and regulatory compliance to industrial OT security and intelligent SaaS platforms, Xploit Security helps organizations identify risks, strengthen defenses, and build cyber resilience.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="{r("services/")}">Explore Our Services {icon("arrow")}</a>
-        <a class="btn btn-ghost" href="{r("products/")}">Discover Our Products</a>
+        <a class="btn btn-primary" href="{r("services/")}">View our IT &amp; OT cybersecurity services {icon("arrow")}</a>
+        <a class="btn btn-ghost" href="{r("products/")}">See our cybersecurity products</a>
       </div>
       <div class="hero-meta">
         <span>{icon("pin")}Headquartered in Dubai, UAE</span>
@@ -54,7 +55,7 @@ def home():
         <span>{icon("layers")}IT + OT converged coverage</span>
       </div>
     </div>
-    <div class="hero-visual reveal">{HERO_SVG}</div>
+    <figure class="hero-visual reveal">{HERO_SVG}<figcaption class="sr-only">Diagram of Xploit Security protecting converged enterprise IT and industrial OT networks through one security core.</figcaption></figure>
   </div>
 </section>
 
@@ -76,7 +77,7 @@ def home():
 
 <section class="section">
   <div class="container">
-    {section_head("Cybersecurity services", "End-to-end coverage. One accountable team.", "Seven disciplines, from penetration testing to vCISO advisory, delivered from assessment to remediation to ongoing support across IT and OT.")}
+    {section_head("Cybersecurity services", "End-to-end coverage. One accountable team.", "From penetration testing to vCISO advisory, delivered from assessment to remediation to ongoing support across IT and OT.")}
     <div class="grid grid-3">{svc_cards}</div>
   </div>
 </section>
@@ -142,15 +143,15 @@ def home():
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/xfsa-executive-summary.webp")}" alt="XFSA firewall assessment report executive summary" width="1000" height="1089" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Free trial · Desktop application</span><h3>Xploit Firewall Security Analyzer</h3>
         <p>Evidence-based firewall configuration audits with CVE detection, risky-rule analysis and NIST / PCI DSS compliance scoring.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="{r("products/firewall-security-analyzer/")}#free-trial">Request a Free Trial</a><a class="btn btn-ghost" href="{r("products/firewall-security-analyzer/")}">Explore</a></div></div></article>
+        <div class="btn-row"><a class="btn btn-primary" href="{r("products/firewall-security-analyzer/")}#free-trial">Request a Free Trial</a><a class="btn btn-ghost" href="{r("products/firewall-security-analyzer/")}">See the XFSA firewall analyzer</a></div></div></article>
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/safemind-learner-dashboard.webp")}" alt="SafeMind learner dashboard" width="770" height="852" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Proof of Concept</span><h3>SafeMind</h3>
         <p>Security awareness SaaS with microlearning, unlimited phishing simulations and tips in Microsoft Teams and Slack.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">Explore</a></div></div></article>
+        <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">See SafeMind awareness training</a></div></div></article>
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/grc-dashboard.webp")}" alt="Xploit GRC CISO dashboard" width="1100" height="687" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Proof of Concept · SaaS or on-premises</span><h3>Xploit GRC</h3>
         <p>Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence, IT/OT assets and optional AI features you control.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="{r("products/xploit-grc/")}#poc">Request a GRC POC</a><a class="btn btn-ghost" href="{r("products/xploit-grc/")}">Explore</a></div></div></article>
+        <div class="btn-row"><a class="btn btn-primary" href="{r("products/xploit-grc/")}#poc">Request a GRC POC</a><a class="btn btn-ghost" href="{r("products/xploit-grc/")}">See Xploit GRC software</a></div></div></article>
     </div>
     <div class="divider"></div>
     <div class="split">
@@ -186,7 +187,12 @@ def home():
 
 {cta_band(d, "Let's strengthen your security posture.", "Tell us about your environment, IT, OT or both, and we'll recommend the right mix of services and platforms. Consultations are delivered on-site in Dubai or remotely worldwide.", ("Request a Consultation", "contact/?type=consulting"), ("Contact Xploit", "contact/?type=general"))}
 '''
-    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Xploit Security", "url": SITE["domain"] + "/", "publisher": {"@id": SITE["domain"] + "/#org"}}
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE["domain"] + "/#website", "name": "Xploit Security", "url": SITE["domain"] + "/", "inLanguage": "en", "publisher": {"@id": SITE["domain"] + "/#org"}}
+    org_ld = dict(ORG_LD)
+    org_ld["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Xploit Security cybersecurity services",
+        "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "@id": abs_url(f"services/{s}/") + "#service", "name": n, "description": txt, "url": abs_url(f"services/{s}/"), "provider": {"@id": SITE["domain"] + "/#org"}}}
+                            for (s, n, _, _i), txt in zip(SERVICES, SVC_TEXT)]}
+    ld = [org_ld, site_ld]
     return page(d, "", "Xploit Security | IT & OT Cybersecurity Consulting & SaaS",
                 "Xploit Security delivers IT and OT cybersecurity consulting, vCISO, ISO 27001, SOC 2 and CMMC compliance, ICS/SCADA security, and SaaS platforms: SafeMind, Xploit GRC and the SCADA Simulator.",
                 body, "home", ld, keywords="Cybersecurity Consulting, IT Cybersecurity Services, OT Cybersecurity, Industrial Cybersecurity, ICS Security, SCADA Security, vCISO Services, ISO 27001 Consulting, SOC 2 Compliance, CMMC Consulting, Cybersecurity GRC Software, Cybersecurity Awareness SaaS, SCADA Simulator")

@@ -10,7 +10,7 @@ def prod_ld(name, desc, path, category, offers=None, os="Web"):
 def other_products(d, exclude):
     cards = "".join(card(ic, esc(n), esc(ds), url(d, f"products/{s}/"), cyan=True, tag=t, tagcls={"Free": "free", "OT": "ot"}.get(t, "saas"))
                     for s, n, ds, ic, t in PRODUCTS if s != exclude)
-    return f'<section class="section section-alt"><div class="container">{section_head("More from Xploit Security", "Explore our other platforms.", cyan=True)}<div class="grid grid-4">{cards}</div></div></section>'
+    return f'<section class="section section-alt"><div class="container">{section_head("More from Xploit Security", "Other Xploit Security platforms.", cyan=True)}<div class="grid grid-4">{cards}</div></div></section>'
 
 # ---------------------------------------------------------------------------
 def safemind():
@@ -158,7 +158,7 @@ def grc():
     d = 2
     path = "products/xploit-grc/"
     crumbs = [("Products", "products/"), ("Xploit GRC", path)]
-    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">Discover features</a>' + datasheet_btn("xploit-grc")
+    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">See Xploit GRC features</a>' + datasheet_btn("xploit-grc")
     side = f'''<h3>At a glance</h3>
 <div class="kpi-row" style="margin-top:6px"><div><strong>40+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
 <div class="kpi-row" style="margin-top:18px"><div><strong>IT + OT</strong><span>one connected register</span></div><div><strong>0</strong><span>code to add a framework</span></div></div>
@@ -543,7 +543,7 @@ def products_hub():
                   "xploit-grc": ("Request a GRC POC", url(d, "products/xploit-grc/") + "#poc"),
                   "scada-simulator": ("Request a demo", url(d, "contact/?type=demo&interest=scada-simulator"))}
         primary = f'<a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Explore Free OT Attack Scenarios {icon("external")}</a>' if s == "ot-attack-scenarios" else f'<a class="btn btn-primary" href="{offers[s][1]}">{offers[s][0]}</a>'
-        out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">Learn more {icon("arrow")}</a>{primary}{datasheet_btn(s) if s in DATASHEETS else ""}</div></div>{vis}</div>'''
+        out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">{link_label("products/"+s+"/", n)} {icon("arrow")}</a>{primary}{datasheet_btn(s) if s in DATASHEETS else ""}</div></div>{vis}</div>'''
     body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind or Xploit GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Xploit Security products",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": abs_url(f"products/{s}/")} for i, (s, n, _, _, _) in enumerate(PRODUCTS)]}
