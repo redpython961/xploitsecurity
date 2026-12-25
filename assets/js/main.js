@@ -119,6 +119,7 @@
     // The main contact form reads ?type= and ?interest= from the URL (e.g. /contact/?type=trial&interest=firewall-security-analyzer)
     if (form.id === "contact-form") {
       var interest = params.get("interest");
+      if (interest === "xploit-grc") interest = "prism-grc"; // legacy link from before the PRISM GRC rename
       if (interest && sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.getAttribute("data-key") === interest) sel.value = o.value; });
       setType(INQUIRY[params.get("type")] || INQUIRY.sales);
     } else {

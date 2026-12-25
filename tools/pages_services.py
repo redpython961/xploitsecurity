@@ -87,7 +87,7 @@ def vciso():
 <div class="card reveal"><h3>Program leadership</h3>{checks(["Security strategy, roadmap and budget planning", "Information security policies and standards", "Risk register ownership and treatment decisions", "Security committee setup and facilitation", "Vendor and third-party risk oversight"])}</div>
 <div class="card reveal"><h3>Compliance &amp; assurance</h3>{checks(["ISO 27001, SOC 2 and CMMC program ownership", "Audit preparation and auditor liaison", "Customer security questionnaires and trust reviews", "Incident response planning and tabletop exercises", "Regulatory alignment: NCA ECC, NESA, SAMA, CBUAE, ADGM, VARA, DIFC"])}</div>
 </div>
-<p class="note">Pair your vCISO with Xploit GRC to run the program from one dashboard. Consultants and vCISOs can manage every client in an isolated workspace.</p>
+<p class="note">Pair your vCISO with PRISM GRC to run the program from one dashboard. Consultants and vCISOs can manage every client in an isolated workspace.</p>
 </div></section>
 
 <section class="section"><div class="container">
@@ -129,7 +129,7 @@ def it_sec():
 </div></div></div></section>
 
 <section class="section"><div class="container">
-{section_head("Vulnerability management", "From one-off findings to a repeatable process.", "We help you build a vulnerability management practice that discovers, prioritizes and closes weaknesses continuously, with findings tracked to closure in Xploit GRC if you choose.")}
+{section_head("Vulnerability management", "From one-off findings to a repeatable process.", "We help you build a vulnerability management practice that discovers, prioritizes and closes weaknesses continuously, with findings tracked to closure in PRISM GRC if you choose.")}
 <div class="steps">
 <div class="step reveal"><span class="num">01</span><h3>Discover</h3><p>Asset coverage and authenticated scanning across infrastructure and applications.</p></div>
 <div class="step reveal"><span class="num">02</span><h3>Prioritize</h3><p>Risk-based triage using exploitability, exposure and business criticality.</p></div>
@@ -166,10 +166,10 @@ def ot_sec():
 
 <section class="section section-alt"><div class="container"><div class="split">
 <div class="reveal"><span class="eyebrow cyan">Example engagement</span><h2>NCA OTCC readiness across desalination and power plants.</h2>
-<p>An illustrative program for a water and power utility, delivered with Xploit GRC as the single register for every site:</p>
+<p>An illustrative program for a water and power utility, delivered with PRISM GRC as the single register for every site:</p>
 {checks(["Inventory PLCs, SCADA and HMIs per plant", "Run OT security checklists at each site", "Track NCA OTCC and IEC 62443 gaps in one view", "Report plant-by-plant readiness to the board"], "cyan")}
 <p class="note">Illustrative scenario showing how our services and platform fit an OT program.</p></div>
-{shot(d, "grc-asset-inventory", "Xploit GRC IT and OT asset inventory with criticality and owners", "Xploit GRC, IT & OT asset inventory", w=860, h=537)}
+{shot(d, "grc-asset-inventory", "PRISM GRC IT and OT asset inventory with criticality and owners", "PRISM GRC, IT & OT asset inventory", w=860, h=537)}
 </div></div></section>
 
 <section class="section"><div class="container">
@@ -218,8 +218,8 @@ def compliance():
 <div class="reveal"><span class="eyebrow">Risk management</span><h2>Risk you can explain to the board.</h2>
 <p>Compliance is the floor, not the ceiling. We build cybersecurity risk management that identifies, scores and treats risk transparently, with likelihood × impact scoring, defined appetite, accountable owners and tracked treatment plans.</p>
 {checks(["Risk methodology (3×3, 4×4 or 5×5) and appetite statement", "Asset-based IT and OT risk assessments", "Treatment plans, risk acceptance and approvals", "Key risk indicators and executive reporting"])}
-<a class="link-arrow" href="{url(d, "products/xploit-grc/")}" style="margin-top:18px">Run it all in Xploit GRC {icon("arrow")}</a></div>
-{shot(d, "grc-risk-heatmap", "Xploit GRC risk heatmap showing risks by likelihood and impact", "Xploit GRC, risk heatmap", w=1100, h=687)}
+<a class="link-arrow" href="{url(d, "products/prism-grc/")}" style="margin-top:18px">Run it all in PRISM GRC {icon("arrow")}</a></div>
+{shot(d, "grc-risk-heatmap", "PRISM GRC risk heatmap showing risks by likelihood and impact", "PRISM GRC, risk heatmap", w=1100, h=687)}
 </div></div></section>'''
     return svc_page("compliance-risk-management", "Compliance & Risk Management", "Compliance: ISO 27001, SOC 2, CMMC, NCA, NESA",
         "Compliance and risk management from Xploit Security: ISO 27001 implementation, SOC 2 readiness, CMMC Level 1 and 2, PCI DSS, GDPR, NCA ECC, SAMA, Aramco SACS-002, UAE NESA, CBUAE, ADGM, Dubai VARA and DIFC.",
@@ -251,9 +251,9 @@ def assessments():
 
 <section class="section"><div class="container"><div class="split reverse">
 <div class="reveal"><span class="eyebrow">Findings to closure</span><h2>Turn every finding into an assigned task.</h2>
-<p>Clients can receive findings directly into Xploit GRC's findings register and task board, with owners, priorities and deadlines, so remediation is visible to everyone and nothing gets lost after the audit.</p>
+<p>Clients can receive findings directly into PRISM GRC's findings register and task board, with owners, priorities and deadlines, so remediation is visible to everyone and nothing gets lost after the audit.</p>
 {checks(["Central findings register for audit, assessment and vendor findings", "Corrective actions with due dates and approval", "Progress tracking and accountability on the dashboard"])}</div>
-{shot(d, "grc-task-board", "Xploit GRC Kanban task board for remediation", "Xploit GRC, remediation task board", w=1100, h=687)}
+{shot(d, "grc-task-board", "PRISM GRC Kanban task board for remediation", "PRISM GRC, remediation task board", w=1100, h=687)}
 </div></div></section>'''
     return svc_page("security-assessments-audits", "Security Assessments & Audits", "Cybersecurity Assessments, Audits & Gap Assessments",
         "Security assessments and audits from Xploit Security: gap assessments, ISO 27001 internal audits, IT and OT/ICS security assessments, cloud audits and security reviews with findings tracked to closure.",
@@ -261,20 +261,64 @@ def assessments():
         "Security assessments &amp; audits", "See your gaps before an auditor or attacker does.",
         "Gap assessments, internal audits and security reviews across IT, cloud and OT, delivered by certified auditors with findings tracked through to closure.", side, b)
 
+def pqc():
+    d = 2
+    side = f'<h3>Assessed against</h3>{chips(["NIST FIPS 203 (ML-KEM)", "NIST FIPS 204 (ML-DSA)", "NIST FIPS 205 (SLH-DSA)"], "red")}'
+    b = f'''
+<section class="section"><div class="container">
+{section_head("What it usually covers", "A gap assessment and readiness review for post-quantum cryptography.", "Quantum computers could one day break the public-key cryptography that protects today's data. This assessment shows where you depend on it, how exposed you are, and what to migrate first.")}
+<div class="grid grid-4">
+{card("search", "Cryptographic discovery", "Mapping keys, certificates, libraries, and protocols across clouds, containers, databases, VPNs, firmware, and source code.")}
+{card("alert", "Vulnerability classification", "Flagging classical public-key algorithms at risk, such as RSA, DSA, ECDSA, and ECC, alongside weak symmetric settings (for example, 128-bit AES posture checks) versus standards like NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA).")}
+{card("clock", "Exposure and longevity scoring", "Weighing data secrecy lifespans against &ldquo;harvest now, decrypt later&rdquo; threats, hard-to-patch hardware, and business impact.")}
+{card("refresh", "Migration and agility checks", "Identifying where classical crypto can stay temporarily, where hybrid key exchange fits, and how easily systems can swap algorithms later.")}
+</div></div></section>
+
+<section class="section section-alt"><div class="container"><div class="split">
+<div class="reveal"><span class="eyebrow">Typical outputs</span><h2>A clear picture of your quantum risk, and a plan to fix it.</h2>
+<p>You receive a living inventory you can keep current and a roadmap your teams can execute, with the ownership, budget and supplier dependencies made explicit.</p>
+{checks(["A living cryptographic asset inventory and readiness status (for instance, quantum-safe vs. vulnerable/unassessed)", "A prioritized remediation roadmap", "Budget and ownership gaps", "Vendor and hardware upgrade dependencies"])}</div>
+<div class="reveal"><div class="card"><h3>Readiness status, per asset</h3><p>Every cryptographic asset is classified, so you can see at a glance where you stand and track progress over time.</p>
+<div class="chips" style="margin-top:16px"><span class="chip cyan">Quantum-safe</span><span class="chip red">Vulnerable</span><span class="chip">Unassessed</span></div></div></div>
+</div></div></section>
+
+<section class="section"><div class="container">
+{section_head("Our approach", "From discovery to a prioritized migration roadmap.")}
+<div class="steps five">
+<div class="step reveal"><span class="num">01</span><h3>Scope</h3><p>Agree systems, data classes, regulators and the planning horizon.</p></div>
+<div class="step reveal"><span class="num">02</span><h3>Discover</h3><p>Map keys, certificates, libraries and protocols across IT, cloud and OT.</p></div>
+<div class="step reveal"><span class="num">03</span><h3>Classify and score</h3><p>Flag at-risk algorithms and score exposure against data lifespan and impact.</p></div>
+<div class="step reveal"><span class="num">04</span><h3>Plan migration</h3><p>Decide what can wait, where hybrid fits and how to build algorithm agility.</p></div>
+<div class="step reveal"><span class="num">05</span><h3>Report</h3><p>Inventory, readiness status and a roadmap with owners, budget and dependencies.</p></div>
+</div></div></section>
+
+<section class="section section-alt"><div class="container">
+{section_head("Who it is for", "Organizations whose data, or equipment, has to stay secure for years.")}
+<div class="grid grid-3">
+{card("lock", "Long-lived sensitive data", "Records, intellectual property and communications that must stay confidential for many years, and are exposed to harvest now, decrypt later collection.")}
+{card("factory", "Industrial and OT operators", "Utilities, water and industrial operators with long-lifecycle, hard-to-patch hardware, where cryptographic choices made today stay in service for decades.")}
+{card("scale", "Regulated organizations", "Teams that need to show boards and regulators a credible plan and evidence of progress toward quantum-safe standards.")}
+</div></div></section>'''
+    return svc_page("post-quantum-cryptography-assessment", "Post-Quantum Cryptography Assessment", "Post-Quantum Cryptography Assessment & PQC Readiness",
+        "Post-quantum cryptography (PQC) gap assessment and readiness from Xploit Security: cryptographic discovery, quantum-vulnerable algorithm classification, exposure scoring and a migration roadmap.",
+        "post-quantum cryptography, PQC assessment, quantum readiness, cryptographic inventory, harvest now decrypt later, NIST FIPS 203, ML-KEM, ML-DSA, crypto agility",
+        "Post-quantum cryptography", "Get ready for post-quantum cryptography.",
+        "A gap assessment and readiness review that maps your cryptography, flags quantum-vulnerable algorithms and delivers a prioritized migration roadmap.", side, b)
+
 def services_hub():
     d = 1
     path = "services/"
     crumbs = [("Services", path)]
     disciplines = [("bug", "Penetration testing"), ("cloud", "Cloud security audit and architecture reviews"), ("factory", "IT and OT/ICS security assessments"),
                    ("scale", "Governance, risk and compliance (GRC)"), ("lock", "Data privacy and protection"), ("user-check", "Virtual CISO (vCISO) advisory"),
-                   ("graduation", "Cybersecurity awareness and training")]
+                   ("graduation", "Cybersecurity awareness and training"), ("atom", "Post-quantum cryptography readiness")]
     cards = "".join(card(ic, esc(n), esc(ds), url(d, f"services/{s}/")) for s, n, ds, ic in SERVICES)
     disc = "".join(f'<div class="industry reveal">{icon(ic)}{esc(n)}</div>' for ic, n in disciplines)
     btns = f'<a class="btn btn-primary" href="{url(d, "contact/?type=consulting")}">Request a Consultation {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "products/")}">View cybersecurity products</a>'
     side = f'<h3>Frameworks covered</h3>{chips(["ISO 27001", "NIST", "PCI DSS", "GDPR", "SOC 2", "CMMC", "NCA ECC", "NCA CCC", "SAMA", "SACS-002", "NESA", "CBUAE", "ADGM", "VARA", "DIFC", "IEC 62443"], "red")}'
     body = page_hero(d, crumbs, "Cybersecurity services", "IT and OT cybersecurity services that strengthen resilience.",
                      "We deliver innovative, proactive and trusted services that protect critical infrastructure, enterprise applications and government organizations, designed to strengthen digital resilience and compliance in an evolving threat landscape.", btns, side)
-    body += f'''<section class="section"><div class="container">{section_head("Our services", "Choose where to start.")}<div class="grid grid-3">{cards}</div></div></section>
+    body += f'''<section class="section"><div class="container">{section_head("Our services", "Choose where to start.")}<div class="grid grid-3 svc-grid">{cards}</div></div></section>
 <section class="section section-alt"><div class="container">{section_head("One security partner across every discipline", "End-to-end coverage, from assessment to remediation to ongoing advisory.")}
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{disc}</div></div></section>'''
     body += cta_band(d, "Not sure which service you need?", "Describe your challenge and we'll recommend the right starting point: an assessment, a compliance program or ongoing vCISO support.", ("Request a Consultation", "contact/?type=consulting"))
@@ -284,4 +328,4 @@ def services_hub():
                       "Explore Xploit Security's cybersecurity services: consulting, vCISO, IT cybersecurity and penetration testing, OT and industrial security, compliance and risk management, and security assessments.",
                       body, "sp", ld, crumbs, keywords="Cybersecurity Consulting, IT Cybersecurity Services, OT Cybersecurity, vCISO Services, ISO 27001 Consulting, SOC 2 Compliance, CMMC Consulting")
 
-ALL = [services_hub, consulting, vciso, it_sec, ot_sec, compliance, assessments]
+ALL = [services_hub, consulting, vciso, it_sec, ot_sec, compliance, assessments, pqc]

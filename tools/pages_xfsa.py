@@ -152,7 +152,7 @@ def xfsa():
 <div class="grid grid-3" style="margin-top:6px">
 <div>{checks(["Premium support: +15%"])}</div>
 <div>{checks(["Onboarding and custom rule packs: on request"])}</div>
-<div>{checks(["XFSA + <a class=\"text-red\" href=\"" + url(d, "products/xploit-grc/") + "\">Xploit GRC</a> bundle: 15% off"])}</div>
+<div>{checks(["XFSA + <a class=\"text-red\" href=\"" + url(d, "products/prism-grc/") + "\">PRISM GRC</a> bundle: 15% off"])}</div>
 </div></div>
 <p class="note">Prices in USD, billed annually, excluding VAT. Free trial: 14 days, up to 3 firewalls, full features (reports watermarked "TRIAL"), converting to Starter or Professional.</p>
 </div></section>

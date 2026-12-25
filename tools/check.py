@@ -27,6 +27,7 @@ files=sorted(glob.glob(ROOT+"/**/*.html",recursive=True))
 for f in files:
     relf=os.path.relpath(f,ROOT)
     if relf.startswith("tools"): continue
+    if 'name="x-redirect"' in open(f,encoding="utf-8").read(): continue   # redirect stubs
     p=P(); p.feed(open(f,encoding="utf-8").read())
     for k in ("description","og:title","og:description","og:image","twitter:card"):
         if not p.meta.get(k): errors.append(f"{relf}: missing meta {k}")

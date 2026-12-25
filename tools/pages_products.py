@@ -156,25 +156,25 @@ def safemind():
 # ---------------------------------------------------------------------------
 def grc():
     d = 2
-    path = "products/xploit-grc/"
-    crumbs = [("Products", "products/"), ("Xploit GRC", path)]
-    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">See Xploit GRC features</a>' + datasheet_btn("xploit-grc")
+    path = "products/prism-grc/"
+    crumbs = [("Products", "products/"), ("PRISM GRC", path)]
+    btns = f'<a class="btn btn-primary" href="#poc">Request a GRC POC {icon("arrow")}</a><a class="btn btn-ghost" href="#features">See PRISM GRC features</a>' + datasheet_btn("prism-grc")
     side = f'''<h3>At a glance</h3>
 <div class="kpi-row" style="margin-top:6px"><div><strong>40+</strong><span>frameworks &amp; regulations</span></div><div><strong>80</strong><span>security checklists</span></div></div>
 <div class="kpi-row" style="margin-top:18px"><div><strong>IT + OT</strong><span>one connected register</span></div><div><strong>0</strong><span>code to add a framework</span></div></div>
 <div style="height:18px"></div>{chips(["SaaS", "On-premises", "Tenant-isolated", "SSO & audit trail"], "red")}<div style="height:10px"></div>{chips(["AI features, controlled by you"], "cyan")}'''
-    hero = page_hero(d, crumbs, "Xploit GRC · Governance, risk &amp; compliance", "Govern risk. Ensure compliance. Stay secure.",
+    hero = page_hero(d, crumbs, "PRISM GRC · Governance, risk &amp; compliance", "Govern risk. Ensure compliance. Stay secure.",
                      "A smarter, simpler way to manage cybersecurity governance, risk, compliance and security frameworks from one centralized platform, with optional AI features that your organization controls. Available as SaaS or deployed on-premises.", btns, side)
-    hero = hero.replace('<span class="eyebrow ">Xploit GRC', '<a class="hero-offer" href="#poc"><b>POC</b> Evaluate Xploit GRC on your own program →</a><br><span class="eyebrow ">Xploit GRC', 1)
-    grc_form = lead_form("grc-poc", "Proof of Concept (POC) request", "Xploit GRC", "Request a GRC POC",
+    hero = hero.replace('<span class="eyebrow ">PRISM GRC', '<a class="hero-offer" href="#poc"><b>POC</b> Evaluate PRISM GRC on your own program →</a><br><span class="eyebrow ">PRISM GRC', 1)
+    grc_form = lead_form("grc-poc", "Proof of Concept (POC) request", "PRISM GRC", "Request a GRC POC",
                          "Tell us about your program and we'll prepare a proof of concept.", "Request a GRC POC",
-                         "Thank you, your Xploit GRC POC request has been received.",
+                         "Thank you, your PRISM GRC POC request has been received.",
                          [("Preferred deployment", "dep", ["SaaS", "On-premises", "Not sure yet"]),
                           ("Frameworks of interest", "fw", None)])
     grc_poc = f"""<section class="section" id="poc"><div class="container"><div class="offer">
 <div class="reveal"><span class="badge">{icon("layers")} Proof of Concept</span>
-<h2>Evaluate Xploit GRC on your own program.</h2>
-<p class="lead">Arrange a Proof of Concept (POC) and assess how Xploit GRC supports your governance, risk and compliance requirements, with your frameworks and your data.</p>
+<h2>Evaluate PRISM GRC on your own program.</h2>
+<p class="lead">Arrange a Proof of Concept (POC) and assess how PRISM GRC supports your governance, risk and compliance requirements, with your frameworks and your data.</p>
 <ol class="steps-mini">
 <li><span><strong>Explore the dashboard</strong>Walk through the CISO dashboard, registers and day-to-day functionality.</span></li>
 <li><span><strong>Evaluate risk &amp; compliance</strong>Score risks, run compliance assessments and review gaps.</span></li>
@@ -199,7 +199,7 @@ def grc():
     for i, (img, lab, h, p, li) in enumerate(tour):
         tour_html += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:80px">
 <div class="reveal"><span class="eyebrow">{lab}</span><h3 style="font-size:1.7rem">{h}</h3><p>{p}</p>{checks(li)}</div>
-{shot(d, img, "Xploit GRC " + lab.lower() + " screen", "Real product screen", w=1100, h=687)}</div>'''
+{shot(d, img, "PRISM GRC " + lab.lower() + " screen", "Real product screen", w=1100, h=687)}</div>'''
     more = [("grc-checklist-studio", "Checklist studio", "80 ready-to-run security checklists for OT, cloud, identity and more."),
             ("grc-bia", "Business impact analysis", "Impact over time drives criticality and RTO."),
             ("grc-data-privacy", "Data privacy", "RoPA, DPIAs, data subject requests and 72-hour breach clocks."),
@@ -209,7 +209,7 @@ def grc():
             ("grc-sso", "SSO & integrations", "Entra ID, Okta, Google, REST API keys and webhooks."),
             ("grc-reports", "Reports & exports", "Executive PDF, compliance reports and Excel registers."),
             ("grc-my-work", "My work", "Every approval, task and requirement assigned to you.")]
-    more_html = "".join(f'<div class="card reveal" style="padding:0;overflow:hidden"><img src="{url(d, "assets/img/products/"+im+".webp")}" alt="Xploit GRC {esc(t)} screen" width="860" height="537" loading="lazy" decoding="async" style="border-bottom:1px solid var(--line)"><div style="padding:22px"><h3>{esc(t)}</h3><p>{esc(x)}</p></div></div>' for im, t, x in more)
+    more_html = "".join(f'<div class="card reveal" style="padding:0;overflow:hidden"><img src="{url(d, "assets/img/products/"+im+".webp")}" alt="PRISM GRC {esc(t)} screen" width="860" height="537" loading="lazy" decoding="async" style="border-bottom:1px solid var(--line)"><div style="padding:22px"><h3>{esc(t)}</h3><p>{esc(x)}</p></div></div>' for im, t, x in more)
     modules = [("Dashboard & Executive Reporting", "See your posture at a glance and brief leadership in minutes.", ["Cybersecurity posture index", "Compliance progress by framework", "Risk exposure & heatmaps", "Open findings & remediation status"]),
                ("Governance & Policy Management", "A living policy library with real accountability.", ["Central policy repository", "Create, review and manage policies", "Version control & approval workflows", "Acknowledgment tracking"]),
                ("Risk Management", "Clear, defensible scoring from identification to treatment.", ["Cybersecurity risk register", "Identification & assessment", "Inherent and residual scoring (L × I)", "Treatment plans, owners & tracking"]),
@@ -238,11 +238,11 @@ def grc():
              ("Growth", "Up to 15 users", "9,900", "≈ AED 36,400 / year", "For mid-size teams running multiple frameworks", True, "Request a POC"),
              ("Business", "Up to 40 users", "19,900", "≈ AED 73,100 / year", "For multi-site organizations with IT and OT teams", False, "Request a POC"),
              ("Enterprise", "Up to 100 users", "34,900", "≈ AED 128,200 / year", "For groups, utilities and critical infrastructure. 100+ users: $250 per extra user", False, "Contact sales")]
-    plan_html = "".join(f'<div class="plan reveal {"popular" if pop else ""}">{"<span class=pop>MOST POPULAR</span>" if pop else ""}<h3>{n}</h3><span class="users">{u}</span><div class="price">${p}<small> / year</small></div><span class="aed">{a}</span><p>{t}</p><a class="btn {"btn-primary" if pop else "btn-ghost"}" href="{url(d, "contact/?type=poc&interest=xploit-grc")}">{c}</a></div>' for n, u, p, a, t, pop, c in plans)
+    plan_html = "".join(f'<div class="plan reveal {"popular" if pop else ""}">{"<span class=pop>MOST POPULAR</span>" if pop else ""}<h3>{n}</h3><span class="users">{u}</span><div class="price">${p}<small> / year</small></div><span class="aed">{a}</span><p>{t}</p><a class="btn {"btn-primary" if pop else "btn-ghost"}" href="{url(d, "contact/?type=poc&interest=prism-grc")}">{c}</a></div>' for n, u, p, a, t, pop, c in plans)
 
     body = hero + f'''
 <section class="section"><div class="container">
-{section_head("Introducing Xploit GRC", "One platform for your entire security program.", "Xploit GRC brings governance, risk, compliance, assets, audits and third parties into one connected workspace, so every control, risk, policy and piece of evidence tells the same story.")}
+{section_head("Introducing PRISM GRC", "One platform for your entire security program.", "PRISM GRC brings governance, risk, compliance, assets, audits and third parties into one connected workspace, so every control, risk, policy and piece of evidence tells the same story.")}
 <div class="grid grid-3">
 {card("database", "Centralized management", "Policies, risks, assets and controls in one source of truth.")}
 {card("clipboard", "Simplified compliance", "Assess requirements, attach evidence, close gaps, fast.")}
@@ -251,27 +251,27 @@ def grc():
 {card("layers", "Multi-framework", "ISO, NIST, NCA, SOC 2, CMMC, IEC 62443, Dubai VARA and ADGM side by side.")}
 {card("chart", "Actionable insights", "Role-based dashboards and executive reports in one click.")}
 </div>
-<div style="margin-top:56px">{shot(d, "grc-dashboard", "Xploit GRC CISO dashboard with posture index, compliance progress by framework and risk exposure", "Xploit GRC, CISO dashboard. Real screens, no mock-ups.", w=1100, h=687)}</div>
+<div style="margin-top:56px">{shot(d, "grc-dashboard", "PRISM GRC CISO dashboard with posture index, compliance progress by framework and risk exposure", "PRISM GRC, CISO dashboard. Real screens, no mock-ups.", w=1100, h=687)}</div>
 </div></section>
 
 {grc_poc}
 <section class="section" id="ai"><div class="container"><div class="split">
 <div class="reveal"><span class="eyebrow cyan">AI features · client-controlled</span>
 <h2>AI that works for your GRC team, on your terms.</h2>
-<p class="lead">Xploit GRC includes AI features that help your team move faster. They're optional, and your organization decides whether and how they're used.</p>
+<p class="lead">PRISM GRC includes AI features that help your team move faster. They're optional, and your organization decides whether and how they're used.</p>
 {checks(["Your administrators decide whether AI features are enabled", "Use AI where it helps, keep it switched off where your policies require", "People stay accountable: every decision, approval and record remains with your team", "Aligns with your own AI governance, data-protection and regulatory requirements"], "cyan")}
 <div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" href="#poc">See the AI features in a POC</a></div></div>
 <div class="grid grid-2">
 {card("settings", "You decide", "AI is a capability you choose to use, not a requirement. Turn it on when it fits your program.", cyan=True)}
 {card("lock", "Your data, your rules", "Use AI in line with your data-classification, privacy and residency policies.", cyan=True)}
 {card("user-check", "Human in control", "AI assists your team; ownership, approvals and the audit trail stay with your people.", cyan=True)}
-{card("scale", "Governance-ready", "Supports organizations adopting AI responsibly under frameworks such as ISO/IEC 42001, which is in the Xploit GRC library.", cyan=True)}
+{card("scale", "Governance-ready", "Supports organizations adopting AI responsibly under frameworks such as ISO/IEC 42001, which is in the PRISM GRC library.", cyan=True)}
 </div></div></div></section>
 <section class="section section-alt"><div class="container">
 {section_head("Deployment", "Your platform, your way.", "Choose the deployment model that fits your security, data-residency and operational requirements. Every option runs the same full platform.")}
 <div class="grid grid-2">
 <div class="card reveal"><div class="ico">{icon("cloud")}</div><h3>SaaS</h3><p>Fully managed and tenant-isolated by design, with daily backups, encryption, MFA and a full audit trail. Optional KSA or UAE data residency and dedicated hosting are available.</p><div style="height:14px"></div>{checks(["Fast onboarding, no infrastructure to run", "Tenant isolation, SSO and audit trail", "KSA / UAE data residency option"])}</div>
-<div class="card reveal"><div class="ico">{icon("server")}</div><h3>On-premises</h3><p>Deploy Xploit GRC inside your own environment when policy, sovereignty or OT segregation requires your GRC data to stay on your infrastructure.</p><div style="height:14px"></div>{checks(["Full control over data and hosting", "Fits regulated and critical-infrastructure environments", "Same modules, frameworks and workflows as SaaS"])}</div>
+<div class="card reveal"><div class="ico">{icon("server")}</div><h3>On-premises</h3><p>Deploy PRISM GRC inside your own environment when policy, sovereignty or OT segregation requires your GRC data to stay on your infrastructure.</p><div style="height:14px"></div>{checks(["Full control over data and hosting", "Fits regulated and critical-infrastructure environments", "Same modules, frameworks and workflows as SaaS"])}</div>
 </div>
 <div class="grid grid-3" style="margin-top:22px">
 {card("layers", "Enterprise flexibility", "Business units, granular roles, SSO and approval workflows at scale.")}
@@ -280,7 +280,7 @@ def grc():
 </div></div></section>
 
 <section class="section" id="features"><div class="container">
-{section_head("Product tour", "See how the work actually gets done.", "Real screens from Xploit GRC.")}
+{section_head("Product tour", "See how the work actually gets done.", "Real screens from PRISM GRC.")}
 {tour_html}
 </div></section>
 
@@ -307,18 +307,18 @@ def grc():
 <section class="section"><div class="container">
 {section_head("Supported frameworks", "Every standard you answer to. One place.", "Start from the built-in library, version it, and extend it with any regulation or internal framework as your requirements evolve.")}
 <div class="grid grid-3">{fw_html}</div>
-<p class="note">Plus your own: import any regulation or internal framework from Excel, CSV, JSON, XML, Word or PDF. Xploit GRC tracks readiness; it does not issue certifications or authorizations.</p>
+<p class="note">Plus your own: import any regulation or internal framework from Excel, CSV, JSON, XML, Word or PDF. PRISM GRC tracks readiness; it does not issue certifications or authorizations.</p>
 </div></section>
 
 <section class="section section-alt"><div class="container">
-{section_head("Example use cases", "What teams do with Xploit GRC.", "Illustrative scenarios showing how the platform fits real programs across IT and OT.")}
+{section_head("Example use cases", "What teams do with PRISM GRC.", "Illustrative scenarios showing how the platform fits real programs across IT and OT.")}
 <div class="grid grid-3">{use_html}</div>
 </div></section>
 
 <section class="section"><div class="container">
-{section_head("Why Xploit GRC", "Enterprise-grade GRC without enterprise-level complexity.", "Built by practitioners who have run ISO 27001, SOC 2, CMMC and IEC 62443 programs, and wanted tools that remove work instead of creating it.")}
+{section_head("Why PRISM GRC", "Enterprise-grade GRC without enterprise-level complexity.", "Built by practitioners who have run ISO 27001, SOC 2, CMMC and IEC 62443 programs, and wanted tools that remove work instead of creating it.")}
 <div class="split" style="align-items:start">
-<div class="table-wrap reveal"><table class="data"><caption class="sr-only">Spreadsheets compared with Xploit GRC</caption><thead><tr><th scope="col">Capability</th><th scope="col">Spreadsheets</th><th scope="col">Xploit GRC</th></tr></thead><tbody>
+<div class="table-wrap reveal"><table class="data"><caption class="sr-only">Spreadsheets compared with PRISM GRC</caption><thead><tr><th scope="col">Capability</th><th scope="col">Spreadsheets</th><th scope="col">PRISM GRC</th></tr></thead><tbody>
 <tr><td>One evidence file, many frameworks</td><td>—</td><td class="text-red">✓</td></tr>
 <tr><td>Live compliance &amp; risk dashboards</td><td>—</td><td class="text-red">✓</td></tr>
 <tr><td>Approval workflows &amp; audit trail</td><td>—</td><td class="text-red">✓</td></tr>
@@ -351,11 +351,11 @@ def grc():
 </div>
 <p class="note">Prices in USD, billed annually, excluding VAT. AED amounts are approximate.</p>
 </div></section>
-''' + datasheet_band("xploit-grc", "Xploit GRC") + other_products(d, "xploit-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how Xploit GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=xploit-grc"), ("See pricing", "products/xploit-grc/#pricing")) + sticky_cta("Xploit GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
-    desc = "Xploit GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 40+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
+''' + datasheet_band("prism-grc", "PRISM GRC") + other_products(d, "prism-grc") + cta_band(d, "Take control of your cybersecurity governance.", "Arrange a Proof of Concept and see how PRISM GRC brings your risks, controls, policies, frameworks and evidence together.", ("Request a GRC POC", "contact/?type=poc&interest=prism-grc"), ("See pricing", "products/prism-grc/#pricing")) + sticky_cta("PRISM GRC: evaluate it on your own program", "Request a GRC POC", "#poc")
+    desc = "PRISM GRC: cybersecurity GRC software (SaaS or on-premises) with client-controlled AI features, risk registers, 40+ frameworks, compliance assessments, audits, evidence and IT/OT assets."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "4900", "highPrice": "34900", "description": "Annual subscription by number of editing users"}
-    return path, page(d, path, "Xploit GRC: GRC Software, SaaS & On-Prem", desc, body, "sp",
-                      prod_ld("Xploit GRC", desc, path, "BusinessApplication", offers, "Web, On-premises"), crumbs,
+    return path, page(d, path, "PRISM GRC: GRC Software, SaaS & On-Prem", desc, body, "sp",
+                      prod_ld("PRISM GRC", desc, path, "BusinessApplication", offers, "Web, On-premises"), crumbs,
                       keywords="Cybersecurity GRC Software, AI GRC software, GRC platform, risk register, compliance management software, ISO 27001 software, NCA ECC compliance, IEC 62443, on-premises GRC")
 
 # ---------------------------------------------------------------------------
@@ -527,10 +527,10 @@ def products_hub():
     btns = f'<a class="btn btn-primary" href="{url(d, "products/firewall-security-analyzer/")}#free-trial">XFSA Free Trial {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "contact/?type=poc")}">Request a POC</a>'
     hero = page_hero(d, crumbs, "Cybersecurity products", "Platforms that make security stick.",
                      "Commercial SaaS and practical industrial cybersecurity solutions, built by the same practitioners who deliver our services.", btns,
-                     f'<h3>Portfolio</h3>{checks(["SafeMind: awareness SaaS", "Xploit GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
+                     f'<h3>Portfolio</h3>{checks(["SafeMind: awareness SaaS", "PRISM GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
     blocks = [
         ("safemind", "SafeMind", "Security awareness SaaS", "Microlearning, unlimited phishing simulations, AI-powered learning journeys, reporting and Microsoft Teams and Slack tips.", "safemind-admin-overview", 938, 406),
-        ("xploit-grc", "Xploit GRC", "Governance, risk &amp; compliance platform", "40+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
+        ("prism-grc", "PRISM GRC", "Governance, risk &amp; compliance platform", "40+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
         ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit &amp; compliance", "Automated firewall audits with CVE detection, risky-rule analysis, compliance scoring against NIST SP 800-53 and PCI DSS, and evidence-backed remediation.", "xfsa-executive-summary", 1000, 1089),
         ("scada-simulator", "SCADA Simulator", "OT awareness &amp; testing platform", "Authentic PLCs, Level 0 devices and a miniature plant replica for hands-on training and attack testing.", "scada-plc-level0", 1000, 673),
         ("ot-attack-scenarios", "OT Cyber Attack Scenarios", "Free OT awareness range", "Ten browser-based OT/ICS incident scenarios with XP, levels and a certification exam. Free.", None, 0, 0),
@@ -540,15 +540,15 @@ def products_hub():
         vis = shot(d, img, f"{n} product screen", None, frame=(img and img.startswith(("grc", "safemind"))), w=w, h=h) if img else f'<div class="grid grid-2 reveal"><div class="unit"><div class="meta"><span>UNIT-02 · REMOTE ACCESS</span><span>9 MIN</span></div><h3>The Vendor Who Called Twice</h3></div><div class="unit"><div class="meta"><span>UNIT-08 · ACCESS CONTROL</span><span>8 MIN</span></div><h3>Default Passwords Expose Critical Systems</h3></div><div class="unit"><div class="meta"><span>UNIT-09 · PHYSICAL</span><span>8 MIN</span></div><h3>The Fake Maintenance Technician</h3></div><div class="unit"><div class="meta"><span>UNIT-10 · REMOTE ACCESS</span><span>9 MIN</span></div><h3>Compromised Vendor Remote Access</h3></div></div>'
         offers = {"firewall-security-analyzer": ("Request a Free Trial", url(d, "products/firewall-security-analyzer/") + "#free-trial"),
                   "safemind": ("Request a SafeMind POC", url(d, "products/safemind/") + "#poc"),
-                  "xploit-grc": ("Request a GRC POC", url(d, "products/xploit-grc/") + "#poc"),
+                  "prism-grc": ("Request a GRC POC", url(d, "products/prism-grc/") + "#poc"),
                   "scada-simulator": ("Request a demo", url(d, "contact/?type=demo&interest=scada-simulator"))}
         primary = f'<a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Explore Free OT Attack Scenarios {icon("external")}</a>' if s == "ot-attack-scenarios" else f'<a class="btn btn-primary" href="{offers[s][1]}">{offers[s][0]}</a>'
         out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">{link_label("products/"+s+"/", n)} {icon("arrow")}</a>{primary}{datasheet_btn(s) if s in DATASHEETS else ""}</div></div>{vis}</div>'''
-    body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind or Xploit GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
+    body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind or PRISM GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Xploit Security products",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": abs_url(f"products/{s}/")} for i, (s, n, _, _, _) in enumerate(PRODUCTS)]}
-    return path, page(d, path, "Products: SafeMind, Xploit GRC, SCADA Simulator",
-                      "Xploit Security products: SafeMind awareness SaaS, Xploit GRC, Xploit Firewall Security Analyzer, the SCADA Simulator OT cyber range, and free OT attack scenarios.",
+    return path, page(d, path, "Products: SafeMind, PRISM GRC, SCADA Simulator",
+                      "Xploit Security products: SafeMind awareness SaaS, PRISM GRC, Xploit Firewall Security Analyzer, the SCADA Simulator OT cyber range, and free OT attack scenarios.",
                       body, "sp", ld, crumbs, keywords="Cybersecurity GRC Software, Cybersecurity Awareness SaaS, SCADA Simulator, OT cyber range, security products")
 
 ALL = [products_hub, safemind, grc, scenarios, scada]

@@ -657,3 +657,13 @@ pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius
 /* SEO: keyword subtitle inside the hero H1, figure reset */
 .hero h1 .h1-sub { display: block; margin-top: 18px; font-family: var(--font); font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.45; color: var(--text-2); max-width: 34ch; }
 figure.hero-visual { margin: 0; }
+
+/* Service grids: when the last card would sit alone on its row, let it span the full width */
+@media (min-width: 1025px) {
+  .svc-grid > .card:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 28px; }
+  .svc-grid > .card:last-child:nth-child(3n+1) .ico { grid-row: 1 / span 2; margin: 0; }
+  .svc-grid > .card:last-child:nth-child(3n+1) h3 { margin: 0 0 6px; }
+  .svc-grid > .card:last-child:nth-child(3n+1) p { max-width: 70ch; }
+  .svc-grid > .card:last-child:nth-child(3n+1) .link-arrow { grid-column: 3; grid-row: 1 / span 2; margin: 0; white-space: nowrap; }
+  .svc-grid > .card:last-child:nth-child(3n+1) .card-tag { position: static; }
+}

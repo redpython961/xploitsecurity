@@ -15,7 +15,7 @@ def about():
 <div class="reveal">
 <p>Xploit Security is the cybersecurity consulting, services and software business of the Xploit family. Our services are innovative, proactive and trusted, designed to strengthen digital resilience and compliance in an evolving threat landscape.</p>
 <p>We work across both worlds most providers treat separately: enterprise IT, where data, users and cloud workloads live, and operational technology, where PLCs, SCADA and physical processes keep utilities and industry running. That converged view shapes everything we do, from a penetration test to a board-level risk report.</p>
-<p>Alongside consulting, we develop our own software, SafeMind, Xploit GRC, Xploit Firewall Security Analyzer and the SCADA Simulator, because we wanted tools that remove work instead of creating it.</p>
+<p>Alongside consulting, we develop our own software, SafeMind, PRISM GRC, Xploit Firewall Security Analyzer and the SCADA Simulator, because we wanted tools that remove work instead of creating it.</p>
 </div></div></div></section>
 
 <section class="section section-alt"><div class="container"><div class="grid grid-2">
@@ -30,7 +30,7 @@ def about():
 {checks(["Penetration testing (web, mobile, OT and IoT)", "Cloud security audits and architecture reviews", "IT and OT/ICS security assessments", "Governance, risk and compliance", "Data privacy and protection", "Virtual CISO advisory", "Cybersecurity awareness and training"])}
 <a class="link-arrow" href="{url(d, "services/")}" style="margin-top:18px">See all cybersecurity services {icon("arrow")}</a></div>
 <div class="card reveal"><div class="ico cyan">{icon("layers")}</div><h3>Cybersecurity products</h3><p style="margin-bottom:16px">Commercial SaaS platforms and practical industrial cybersecurity solutions.</p>
-{checks(["SafeMind: cybersecurity awareness SaaS", "Xploit GRC: GRC platform, SaaS or on-premises", "Xploit Firewall Security Analyzer: firewall audit & compliance", "SCADA Simulator: OT awareness and testing", "OT Cyber Attack Scenarios: free resource"], "cyan")}
+{checks(["SafeMind: cybersecurity awareness SaaS", "PRISM GRC: GRC platform, SaaS or on-premises", "Xploit Firewall Security Analyzer: firewall audit & compliance", "SCADA Simulator: OT awareness and testing", "OT Cyber Attack Scenarios: free resource"], "cyan")}
 <a class="link-arrow" href="{url(d, "products/")}" style="margin-top:18px">See all cybersecurity products {icon("arrow")}</a></div>
 </div></div></section>
 
@@ -71,12 +71,12 @@ def about():
 </div></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Xploit Security", "url": abs_url(path), "about": {"@id": SITE["domain"] + "/#org"}}
     return path, page(d, path, "About Xploit Security: IT & OT Cybersecurity Company in Dubai",
-                      "Xploit Security is a Dubai-headquartered cybersecurity services and technology company delivering IT and OT security consulting, compliance and the SafeMind, Xploit GRC and SCADA Simulator platforms.",
+                      "Xploit Security is a Dubai-headquartered cybersecurity services and technology company delivering IT and OT security consulting, compliance and the SafeMind, PRISM GRC and SCADA Simulator platforms.",
                       body, "about", ld, crumbs, keywords="cybersecurity company Dubai, IT and OT cybersecurity, Xploit Security, cybersecurity services UAE")
 
 FAQ = [
     ("General", "globe", "general", [
-        ("What is Xploit Security?", "<p>Xploit Security is the cybersecurity services and technology arm of the Xploit family, operated by Xploit Cyber Security Services, a company registered in the United Arab Emirates. We provide IT and OT cybersecurity consulting, compliance and assessment services, and we build commercial platforms: SafeMind (awareness SaaS), Xploit GRC (governance, risk and compliance) and the SCADA Simulator (OT awareness and testing).</p><p>For cybersecurity courses and certifications, see our sister brand <a href=\"https://www.xploitacademy.com/\" target=\"_blank\" rel=\"noopener\">Xploit Academy</a>.</p>"),
+        ("What is Xploit Security?", "<p>Xploit Security is the cybersecurity services and technology arm of the Xploit family, operated by Xploit Cyber Security Services, a company registered in the United Arab Emirates. We provide IT and OT cybersecurity consulting, compliance and assessment services, and we build commercial platforms: SafeMind (awareness SaaS), PRISM GRC (governance, risk and compliance) and the SCADA Simulator (OT awareness and testing).</p><p>For cybersecurity courses and certifications, see our sister brand <a href=\"https://www.xploitacademy.com/\" target=\"_blank\" rel=\"noopener\">Xploit Academy</a>.</p>"),
         ("What industries do you support?", "<p>We work with critical infrastructure, enterprise and government organizations, including energy and power, water and wastewater, oil and gas, manufacturing, financial services and fintech, telecom and cloud providers, healthcare and pharma, SaaS and technology companies, and defense-industrial-base suppliers.</p>"),
         ("What geographical markets do you serve?", "<p>We're headquartered in Dubai, UAE, with regional presence in the United States, the United Kingdom and India. We have deep experience with UAE and Saudi regulations (NESA, CBUAE, ADGM, Dubai VARA, DIFC, NCA ECC, NCA CCC, SAMA, Aramco SACS-002) and deliver international standards such as ISO 27001, SOC 2, CMMC, PCI DSS and GDPR for clients worldwide.</p>"),
         ("Do you provide remote consulting?", "<p>Yes. Most advisory, vCISO, compliance and GRC work is delivered remotely, with on-site visits where they add value, such as OT site assessments, workshops or audits. Penetration testing can be performed remotely or on-site depending on scope.</p>"),
@@ -89,11 +89,12 @@ FAQ = [
     ]),
     ("Products", "layers", "products", [
         ("What is SafeMind?", "<p><a href=\"../products/safemind/\">SafeMind</a> is a cybersecurity awareness platform that combines 100+ microlearning lessons, unlimited realistic phishing simulations, AI-powered learning journeys, reporting by individual, department or organization, and awareness tips delivered in Microsoft Teams and Slack.</p>"),
-        ("What is Xploit GRC?", "<p><a href=\"../products/xploit-grc/\">Xploit GRC</a> is a cybersecurity governance, risk and compliance platform. It centralizes risk registers, compliance and control assessments, policies, audits, findings and corrective actions, IT and OT assets, third-party risk, evidence and executive dashboards, with a library of 40+ frameworks and the ability to import your own.</p>"),
+        ("What is PRISM GRC?", "<p><a href=\"../products/prism-grc/\">PRISM GRC</a> is a cybersecurity governance, risk and compliance platform. It centralizes risk registers, compliance and control assessments, policies, audits, findings and corrective actions, IT and OT assets, third-party risk, evidence and executive dashboards, with a library of 40+ frameworks and the ability to import your own.</p>"),
+        ("What is a post-quantum cryptography assessment?", "<p>It is a gap assessment and readiness review for the cryptography your organization relies on. We map keys, certificates, libraries and protocols, flag classical public-key algorithms such as RSA, DSA, ECDSA and ECC that a future quantum computer could break, score exposure, and deliver a prioritized migration roadmap aligned to NIST FIPS 203, 204 and 205. <a href=\"../services/post-quantum-cryptography-assessment/\">Learn about our post-quantum cryptography assessment</a>.</p>"),
         ("What is Xploit Firewall Security Analyzer?", "<p><a href=\"../products/firewall-security-analyzer/\">Xploit Firewall Security Analyzer (XFSA)</a> audits firewall configuration exports against a version-controlled rule library. It flags known firmware vulnerabilities (CVEs), over-permissive and risky rules, exposed management, weak VPN cryptography, and logging and inspection gaps. It scores compliance against standards such as NIST SP 800-53, PCI DSS 4.0.1 and vendor hardening guidance, and produces a report with configuration evidence and remediation for every finding. XFSA is a desktop application installed on your own infrastructure, so configurations and reports stay in your environment. It is licensed per firewall on an annual subscription, with a perpetual option. FortiGate is fully supported today; <a href=\"../contact/?type=sales&amp;interest=firewall-security-analyzer\">contact us</a> about other vendors.</p>"),
-        ("Can I try your products before buying?", "<p>Yes. You can request a <a href=\"../products/firewall-security-analyzer/#free-trial\">free 14-day trial of XFSA</a> (up to 3 firewalls), and a guided Proof of Concept (POC) for <a href=\"../products/safemind/#poc\">SafeMind</a> or <a href=\"../products/xploit-grc/#poc\">Xploit GRC</a>. You can evaluate each platform in your own environment before making a purchasing decision.</p>"),
-        ("Does Xploit GRC use AI?", "<p>Yes. Xploit GRC includes AI features that are optional and controlled by your organization: your administrators decide whether they're enabled and how they're used, in line with your data-protection and AI governance policies. Decisions, approvals and the audit trail always stay with your team. <a href=\"../products/xploit-grc/#ai\">Read about Xploit GRC AI features</a>.</p>"),
-        ("Can Xploit GRC be hosted on-premises?", "<p>Yes. Xploit GRC is available as a tenant-isolated SaaS platform, with optional KSA or UAE data residency and dedicated hosting, and it can also be deployed on-premises in your own environment. <a href=\"../contact/?type=sales&amp;interest=xploit-grc\">Contact sales</a> to discuss on-premises licensing.</p>"),
+        ("Can I try your products before buying?", "<p>Yes. You can request a <a href=\"../products/firewall-security-analyzer/#free-trial\">free 14-day trial of XFSA</a> (up to 3 firewalls), and a guided Proof of Concept (POC) for <a href=\"../products/safemind/#poc\">SafeMind</a> or <a href=\"../products/prism-grc/#poc\">PRISM GRC</a>. You can evaluate each platform in your own environment before making a purchasing decision.</p>"),
+        ("Does PRISM GRC use AI?", "<p>Yes. PRISM GRC includes AI features that are optional and controlled by your organization: your administrators decide whether they're enabled and how they're used, in line with your data-protection and AI governance policies. Decisions, approvals and the audit trail always stay with your team. <a href=\"../products/prism-grc/#ai\">Read about PRISM GRC AI features</a>.</p>"),
+        ("Can PRISM GRC be hosted on-premises?", "<p>Yes. PRISM GRC is available as a tenant-isolated SaaS platform, with optional KSA or UAE data residency and dedicated hosting, and it can also be deployed on-premises in your own environment. <a href=\"../contact/?type=sales&amp;interest=prism-grc\">Contact sales</a> to discuss on-premises licensing.</p>"),
         ("Is SafeMind available as SaaS?", "<p>Yes. SafeMind is a cloud-native SaaS platform running on AWS with a multi-tenant architecture. Pricing is per user per month on a 12-month commitment, starting at $3.40 for 25 to 50 users and decreasing with volume.</p>"),
         ("What is the SCADA Simulator?", "<p>The <a href=\"../products/scada-simulator/\">SCADA Simulator</a> is a tailor-made OT cyber range with authentic Siemens, ABB, Rockwell or Mitsubishi PLCs connected to Level 0 devices and a miniature replica of your plant. It's used for OT awareness training, testing system changes and rehearsing cyberattacks, with an optional attack-simulation add-on covering the full attack chain.</p>"),
         ("Are the OT attack scenarios free?", "<p>Yes, completely free. The <a href=\"../products/ot-attack-scenarios/\">OT Cyber Range</a> offers ten browser-based OT/ICS incident scenarios plus a certification exam. <a href=\"https://cyber.xploitacademy.com/\" target=\"_blank\" rel=\"noopener\">Start the free scenarios</a>.</p>"),
@@ -121,8 +122,8 @@ def faq():
     import re
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).replace("&amp;", "&")}} for t, ic, k, qs in FAQ for q, a in qs]}
-    return path, page(d, path, "FAQ: Services, SafeMind, Xploit GRC & SCADA",
-                      "Frequently asked questions about Xploit Security: industries and markets served, vCISO, ISO 27001, SOC 2 and CMMC consulting, IT and OT assessments, SafeMind, Xploit GRC, the Firewall Security Analyzer and the SCADA Simulator.",
+    return path, page(d, path, "FAQ: Services, SafeMind, PRISM GRC & SCADA",
+                      "Frequently asked questions about Xploit Security: industries and markets served, vCISO, ISO 27001, SOC 2 and CMMC consulting, IT and OT assessments, SafeMind, PRISM GRC, the Firewall Security Analyzer and the SCADA Simulator.",
                       body, "faq", ld, crumbs)
 
 def contact():
@@ -137,7 +138,7 @@ def contact():
     copts = "".join(f"<option>{c}</option>" for c in COUNTRIES)
     body = f'''<section class="page-hero grid-bg"><div class="container">{breadcrumb(d, crumbs)}
 <span class="eyebrow">Contact &amp; sales</span><h1>Let's talk security.</h1>
-<p class="lead">Request an XFSA free trial, a SafeMind or Xploit GRC proof of concept, or a consultation with our team. Our team replies from <strong>{SITE["email"]}</strong>, usually within one business day.</p></div></section>
+<p class="lead">Request an XFSA free trial, a SafeMind or PRISM GRC proof of concept, or a consultation with our team. Our team replies from <strong>{SITE["email"]}</strong>, usually within one business day.</p></div></section>
 
 <section class="section"><div class="container"><div class="split contact-split">
 <div class="form-card reveal">
@@ -176,7 +177,7 @@ def contact():
 <a class="contact-tile" href="{SITE["wa"]}" target="_blank" rel="noopener"><span class="ico-box" style="background:rgba(37,211,102,.1);color:#25d366;border-color:rgba(37,211,102,.3)">{icon("message")}</span><div><strong>WhatsApp</strong><span>{SITE["wa_display"]}, chat with our team</span></div></a>
 <a class="contact-tile" href="{url(d, "contact/?type=trial&interest=firewall-security-analyzer")}"><span class="ico-box">{icon("shield-check")}</span><div><strong>XFSA: Request a Free Trial</strong><span>14-day trial of the desktop firewall analyzer</span></div></a>
 <a class="contact-tile" href="{url(d, "contact/?type=poc&interest=safemind")}"><span class="ico-box">{icon("graduation")}</span><div><strong>SafeMind: Request a POC</strong><span>Pilot awareness training and phishing simulations</span></div></a>
-<a class="contact-tile" href="{url(d, "contact/?type=poc&interest=xploit-grc")}"><span class="ico-box">{icon("layers")}</span><div><strong>Xploit GRC: Request a POC</strong><span>Evaluate risk, compliance and evidence workflows</span></div></a>
+<a class="contact-tile" href="{url(d, "contact/?type=poc&interest=prism-grc")}"><span class="ico-box">{icon("layers")}</span><div><strong>PRISM GRC: Request a POC</strong><span>Evaluate risk, compliance and evidence workflows</span></div></a>
 <a class="contact-tile" href="{url(d, "contact/?type=consulting")}"><span class="ico-box">{icon("briefcase")}</span><div><strong>Request a Consultation</strong><span>vCISO, compliance, assessments, IT &amp; OT security</span></div></a>
 <div class="contact-tile"><span class="ico-box">{icon("pin")}</span><div><strong>Headquarters</strong><span>Dubai, United Arab Emirates</span></div></div>
 <a class="contact-tile" href="{SITE["academy"]}" target="_blank" rel="noopener"><span class="ico-box">{icon("graduation")}</span><div><strong>Looking for training?</strong><span>Training → Xploit Academy</span></div></a>
@@ -187,7 +188,7 @@ document.querySelectorAll('.contact-tile[href*="type="]').forEach(function(a){{a
 </script>'''
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Xploit Security", "url": abs_url(path)}
     return path, page(d, path, "Contact Xploit Security: Sales, Demos & Consulting",
-                      "Contact Xploit Security: request an XFSA free trial, a SafeMind or Xploit GRC proof of concept, or a cybersecurity consultation. Email hello@xploit-security.com or WhatsApp.",
+                      "Contact Xploit Security: request an XFSA free trial, a SafeMind or PRISM GRC proof of concept, or a cybersecurity consultation. Email hello@xploit-security.com or WhatsApp.",
                       body, "contact", ld, crumbs)
 
 def notfound():

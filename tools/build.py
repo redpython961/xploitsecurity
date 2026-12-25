@@ -30,6 +30,16 @@ def main():
             write(p, html_)
             paths.append((p, "0.9" if p.count("/") <= 1 else "0.8"))
     p, html_ = pages_company.notfound(); write(p, html_)
+    # The product was renamed Xploit GRC -> PRISM GRC: keep the old URL alive with a redirect stub
+    new = abs_url("products/prism-grc/")
+    write("products/xploit-grc/index.html", f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PRISM GRC | Xploit Security</title>
+<meta name="x-redirect" content="products/prism-grc/">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{new}">
+<meta http-equiv="refresh" content="0; url=../prism-grc/index.html">
+<script>location.replace("../prism-grc/index.html" + location.search + location.hash);</script>
+</head><body><p>Xploit GRC is now <a href="../prism-grc/index.html">PRISM GRC</a>.</p></body></html>''')
     # Hidden client downloads page: built, but intentionally left out of the sitemap and menus
     p, html_ = pages_downloads.downloads(); write(p, html_)
 

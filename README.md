@@ -15,7 +15,7 @@ The static corporate website for **Xploit Security** (xploit-security.com), the 
 │   ├── cybersecurity-consulting/   vciso/   it-cybersecurity/
 │   └── ot-industrial-cybersecurity/   compliance-risk-management/   security-assessments-audits/
 ├── products/              index.html (hub) + one folder per product
-│   └── safemind/   xploit-grc/   firewall-security-analyzer/   ot-attack-scenarios/   scada-simulator/
+│   └── safemind/   prism-grc/   firewall-security-analyzer/   ot-attack-scenarios/   scada-simulator/
 ├── about/  faq/  contact/ each contains index.html
 ├── 404.html               Custom not-found page (served automatically by GitHub Pages)
 ├── assets/                css/, js/, fonts/, img/ (brand, products, clients)
@@ -92,7 +92,7 @@ https://formsubmit.co/ajax/00a61be3578636a903da694c5b5a7a41   ← private alias 
 **Behaviour:** submissions are sent with `fetch()`. Success is shown only when FormSubmit confirms delivery. If the request fails, the visitor sees a clear error with a pre-filled `mailto:` link and WhatsApp, so no inquiry is silently lost.
 
 **Deep links:** pre-select the form from any CTA:
-- `/contact/?type=demo&interest=xploit-grc`
+- `/contact/?type=demo&interest=prism-grc`
 - `/contact/?type=consulting&interest=vciso`
 - `type`: `demo`, `consulting`, `sales`, `general`
 - `interest`: any service/product slug (e.g. `safemind`, `scada-simulator`, `compliance-risk-management`)
@@ -120,7 +120,7 @@ After launch:
 
 - **On this site:** "Training → Xploit Academy" appears in the header, the footer, the About and Contact pages, and links to https://www.xploitacademy.com/.
 - **On Xploit Academy:** add a "Services → Xploit Security" link. A ready-to-paste snippet is in `brand-kit/academy-cross-link.html` (delivered alongside this repository).
-- **Redirects from the old pages:** NewZenler pages can't send server-side 301s. On each old page (`/xploit-cyber-security-services`, `/safemind`, `/xploit-grc`, `/scada-simulator`), replace the content with a short notice and a link to the new URL. Where NewZenler allows custom head code, add `<link rel="canonical" href="https://xploit-security.com/...">` and/or a meta refresh. A mapping is included in the brand-kit snippet.
+- **Redirects from the old pages:** NewZenler pages can't send server-side 301s. On each old page (`/xploit-cyber-security-services`, `/safemind`, `/prism-grc`, `/scada-simulator`), replace the content with a short notice and a link to the new URL. Where NewZenler allows custom head code, add `<link rel="canonical" href="https://xploit-security.com/...">` and/or a meta refresh. A mapping is included in the brand-kit snippet.
 
 ---
 
@@ -137,7 +137,7 @@ After launch:
 |---|---|---|
 | XFSA Free Trial | `products/firewall-security-analyzer/#free-trial` (+ hero, sticky bar, bottom CTA) | Free trial request / Xploit Firewall Security Analyzer |
 | SafeMind POC | `products/safemind/#poc` | Proof of Concept (POC) request / SafeMind |
-| Xploit GRC POC | `products/xploit-grc/#poc` | Proof of Concept (POC) request / Xploit GRC |
+| PRISM GRC POC | `products/prism-grc/#poc` | Proof of Concept (POC) request / PRISM GRC |
 | Consultation | `#consultation` on every service page | Consultation request / service name |
 | General | `contact/` (tabs: Free trial, POC, Consultation, Sales, General) | chosen type / chosen product or service |
 
@@ -156,7 +156,7 @@ WebP at ~1600 px wide keeps pages fast (PNG/JPG also work).
 
 ## 8. Content notes
 
-All service and product content was migrated from the existing Xploit pages (services, SafeMind, Xploit GRC, SCADA Simulator and the free OT Cyber Range). Statistics on the SafeMind page are attributed to their published sources (Verizon DBIR, IBM X-Force, SANS). Customer results are labelled as reported by SafeMind for one client. Client logos come from the existing services page. Review prices before publishing if they have changed.
+All service and product content was migrated from the existing Xploit pages (services, SafeMind, PRISM GRC, SCADA Simulator and the free OT Cyber Range). Statistics on the SafeMind page are attributed to their published sources (Verizon DBIR, IBM X-Force, SANS). Customer results are labelled as reported by SafeMind for one client. Client logos come from the existing services page. Review prices before publishing if they have changed.
 
 © Xploit Cyber Security Services, registered in the United Arab Emirates.
 

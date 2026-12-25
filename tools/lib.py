@@ -65,6 +65,8 @@ _P = {
  "compass": '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
  "refresh": '<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/>',
  "chart": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
+ "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ "atom": '<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>',
  "key": '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
  "wifi": '<path d="M5 12.55a11 11 0 0 1 14 0M1.4 9a16 16 0 0 1 21.2 0M8.5 16.4a6 6 0 0 1 7 0M12 20h.01"/>',
  "message": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -90,10 +92,11 @@ SERVICES = [
     ("ot-industrial-cybersecurity", "OT & Industrial Cybersecurity", "ICS/SCADA assessments and IEC 62443", "factory"),
     ("compliance-risk-management", "Compliance & Risk Management", "ISO 27001, SOC 2, CMMC, NCA, NESA and more", "scale"),
     ("security-assessments-audits", "Security Assessments & Audits", "Gap assessments, audits and reviews", "clipboard"),
+    ("post-quantum-cryptography-assessment", "Post-Quantum Cryptography Assessment", "PQC gap assessment and readiness", "atom"),
 ]
 PRODUCTS = [
     ("safemind", "SafeMind", "Security awareness SaaS", "graduation", "SaaS"),
-    ("xploit-grc", "Xploit GRC", "GRC platform, SaaS or on-premises", "layers", "SaaS · On-prem"),
+    ("prism-grc", "PRISM GRC", "GRC platform, SaaS or on-premises", "layers", "SaaS · On-prem"),
     ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit & compliance", "shield-check", "Audit"),
     ("ot-attack-scenarios", "OT Cyber Attack Scenarios", "Free OT awareness range", "radar", "Free"),
     ("scada-simulator", "SCADA Simulator", "OT awareness & testing platform", "cpu", "OT"),
@@ -159,7 +162,7 @@ def header(depth, active):
                 <ul class="check-list" style="margin-top:12px">
                   <li><a href="{r("products/firewall-security-analyzer/")}#free-trial">XFSA: Request a Free Trial</a></li>
                   <li><a href="{r("products/safemind/")}#poc">SafeMind: Request a POC</a></li>
-                  <li><a href="{r("products/xploit-grc/")}#poc">Xploit GRC: Request a POC</a></li>
+                  <li><a href="{r("products/prism-grc/")}#poc">PRISM GRC: Request a POC</a></li>
                 </ul></div>
                 <a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Free OT Attack Scenarios {icon("external")}</a>
               </div>
@@ -206,7 +209,7 @@ def footer(depth):
     <div class="footer-grid">
       <div class="footer-about">
         <a class="brand" href="{r("")}" aria-label="Xploit Security home"><img src="{r("assets/img/brand/xploit-mark.png")}" alt="" width="40" height="40" loading="lazy"><span class="brand-text"><strong>XPLOIT</strong><span>SECURITY</span></span></a>
-        <p>Xploit Security delivers IT and OT cybersecurity consulting, compliance and assessment services, and builds the SafeMind, Xploit GRC, Xploit Firewall Security Analyzer and SCADA Simulator platforms. Headquartered in Dubai, serving clients worldwide.</p>
+        <p>Xploit Security delivers IT and OT cybersecurity consulting, compliance and assessment services, and builds the SafeMind, PRISM GRC, Xploit Firewall Security Analyzer and SCADA Simulator platforms. Headquartered in Dubai, serving clients worldwide.</p>
         <div class="footer-contact">
           <a href="mailto:{SITE["email"]}">{icon("mail")}{SITE["email"]}</a>
           <a href="{SITE["wa"]}" target="_blank" rel="noopener">{icon("message")}WhatsApp {SITE["wa_display"]}</a>
@@ -221,7 +224,7 @@ def footer(depth):
         <li><a href="{r("contact/")}">Contact</a></li>
         <li><a href="{r("products/firewall-security-analyzer/")}#free-trial">XFSA free trial</a></li>
         <li><a href="{r("products/safemind/")}#poc">SafeMind POC</a></li>
-        <li><a href="{r("products/xploit-grc/")}#poc">Xploit GRC POC</a></li>
+        <li><a href="{r("products/prism-grc/")}#poc">PRISM GRC POC</a></li>
         <li><a href="{r("contact/?type=consulting")}">Request a Consultation</a></li>
         <li><a href="{SITE["academy"]}" target="_blank" rel="noopener">Xploit Academy</a></li>
       </ul></div>
@@ -237,7 +240,7 @@ def footer(depth):
 ORG_LD = {
     "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": SITE["domain"] + "/#org",
     "name": "Xploit Security", "legalName": "Xploit Cyber Security Services", "url": SITE["domain"] + "/",
-    "description": "IT and OT cybersecurity consulting, vCISO, compliance and security platforms (SafeMind, Xploit GRC, Xploit Firewall Security Analyzer, SCADA Simulator), headquartered in Dubai, UAE.",
+    "description": "IT and OT cybersecurity consulting, vCISO, compliance and security platforms (SafeMind, PRISM GRC, Xploit Firewall Security Analyzer, SCADA Simulator), headquartered in Dubai, UAE.",
     "logo": {"@type": "ImageObject", "@id": SITE["domain"] + "/#logo", "url": SITE["domain"] + "/assets/img/brand/icon-512.png", "width": 512, "height": 512},
     "image": SITE["domain"] + SITE["og_image"],
     "email": SITE["email"], "telephone": "+1-407-307-4965",
@@ -432,7 +435,7 @@ def zshot(depth, name, alt, caption, group, w, h, chip=None, frame=True, cls="")
 DATASHEETS = {
     "safemind": ("SafeMind data sheet", "https://downloads.xploit-security.com/SafeMind-Data-Sheet.pdf", 0.9,
                  "A two-minute overview of SafeMind: microlearning, phishing simulations, Teams and Slack tips, reporting and pricing tiers."),
-    "xploit-grc": ("Xploit GRC data sheet", "https://downloads.xploit-security.com/Xploit%20GRC%20data%20sheet.pdf", 1.3,
+    "prism-grc": ("PRISM GRC data sheet", "https://downloads.xploit-security.com/Xploit%20GRC%20data%20sheet.pdf", 1.3,
                    "Features, supported frameworks, AI features you control, and SaaS or on-premises deployment options."),
     "firewall-security-analyzer": ("XFSA data sheet", "https://downloads.xploit-security.com/XFSA%20Data%20Sheet.pdf", 1.7,
                                    "Audit domains, compliance frameworks, reporting, deployment and licensing for Xploit Firewall Security Analyzer."),
