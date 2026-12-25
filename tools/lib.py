@@ -435,7 +435,7 @@ def zshot(depth, name, alt, caption, group, w, h, chip=None, frame=True, cls="")
 DATASHEETS = {
     "safemind": ("SafeMind SAT data sheet", "https://downloads.xploit-security.com/SafeMind-Data-Sheet.pdf", 0.9,
                  "A two-minute overview of SafeMind SAT: microlearning, phishing simulations, Teams and Slack tips, reporting and pricing tiers."),
-    "prism-grc": ("PRISM GRC data sheet", "https://downloads.xploit-security.com/Xploit%20GRC%20data%20sheet.pdf", 1.3,
+    "prism-grc": ("PRISM GRC data sheet", "https://downloads.xploit-security.com/PRISM-GRC-Data-Sheet.pdf", 1.3,
                    "Features, supported frameworks, AI features you control, and SaaS or on-premises deployment options."),
     "firewall-security-analyzer": ("XFSA data sheet", "https://downloads.xploit-security.com/XFSA%20Data%20Sheet.pdf", 1.7,
                                    "Audit domains, compliance frameworks, reporting, deployment and licensing for Xploit Firewall Security Analyzer."),
