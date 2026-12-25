@@ -49,7 +49,7 @@
   /* ---------- Year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- SafeMind pricing calculator (rates from the SafeMind price list) ---------- */
+  /* ---------- SafeMind SAT pricing calculator (rates from the SafeMind SAT price list) ---------- */
   var calc = document.getElementById("sm-calc");
   if (calc) {
     var range = calc.querySelector("input[type=range]");

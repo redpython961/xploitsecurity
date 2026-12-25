@@ -47,7 +47,7 @@ def consulting():
 {card("file", "Policies &amp; governance", "Security policies, procedures and standards written for your organization, with ownership, approval and review cycles that work in practice.")}
 {card("lock", "Data privacy &amp; protection", "GDPR, UAE PDPL, Saudi PDPL and DIFC data-protection programs: records of processing, DPIAs, data subject requests and breach handling.")}
 {card("cloud", "Cloud architecture reviews", "Design reviews for AWS, Azure and Google Cloud to build secure foundations and catch risky patterns before they reach production.")}
-{card("graduation", "Awareness &amp; training", "Role-based awareness programs for staff, executives and OT operators, delivered live or continuously through SafeMind.", url(d, "products/safemind/"), link="See SafeMind")}
+{card("graduation", "Awareness &amp; training", "Role-based awareness programs for staff, executives and OT operators, delivered live or continuously through SafeMind SAT.", url(d, "products/safemind/"), link="See SafeMind SAT")}
 {card("activity", "Risk management", "Cybersecurity risk assessments with defensible likelihood × impact scoring, treatment plans and registers your leadership can act on.")}
 </div></div></section>
 

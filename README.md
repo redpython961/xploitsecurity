@@ -136,7 +136,7 @@ After launch:
 | Offer | Where | Form sends "Inquiry type" / "Interest" |
 |---|---|---|
 | XFSA Free Trial | `products/firewall-security-analyzer/#free-trial` (+ hero, sticky bar, bottom CTA) | Free trial request / Xploit Firewall Security Analyzer |
-| SafeMind POC | `products/safemind/#poc` | Proof of Concept (POC) request / SafeMind |
+| SafeMind SAT POC | `products/safemind/#poc` | Proof of Concept (POC) request / SafeMind SAT |
 | PRISM GRC POC | `products/prism-grc/#poc` | Proof of Concept (POC) request / PRISM GRC |
 | Consultation | `#consultation` on every service page | Consultation request / service name |
 | General | `contact/` (tabs: Free trial, POC, Consultation, Sales, General) | chosen type / chosen product or service |
@@ -156,7 +156,7 @@ WebP at ~1600 px wide keeps pages fast (PNG/JPG also work).
 
 ## 8. Content notes
 
-All service and product content was migrated from the existing Xploit pages (services, SafeMind, PRISM GRC, SCADA Simulator and the free OT Cyber Range). Statistics on the SafeMind page are attributed to their published sources (Verizon DBIR, IBM X-Force, SANS). Customer results are labelled as reported by SafeMind for one client. Client logos come from the existing services page. Review prices before publishing if they have changed.
+All service and product content was migrated from the existing Xploit pages (services, SafeMind SAT, PRISM GRC, SCADA Simulator and the free OT Cyber Range). Statistics on the SafeMind SAT page are attributed to their published sources (Verizon DBIR, IBM X-Force, SANS). Customer results are labelled as reported by SafeMind SAT for one client. Client logos come from the existing services page. Review prices before publishing if they have changed.
 
 © Xploit Cyber Security Services, registered in the United Arab Emirates.
 

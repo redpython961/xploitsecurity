@@ -29,7 +29,7 @@ def home():
     ]
     svc_cards = "".join(card(ic, esc(n), txt, r(f"services/{s}/")) for (s, n, _, ic), txt in zip(SERVICES, SVC_TEXT))
     prod = [
-        ("safemind", "graduation", "SafeMind", "Security awareness SaaS: microlearning, unlimited phishing simulations, AI-driven learning paths and tips in Microsoft Teams and Slack.", "SaaS", "saas"),
+        ("safemind", "graduation", "SafeMind SAT", "Security awareness SaaS: microlearning, unlimited phishing simulations, AI-driven learning paths and tips in Microsoft Teams and Slack.", "SaaS", "saas"),
         ("prism-grc", "layers", "PRISM GRC", "Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence and IT/OT assets. SaaS or on-premises.", "SaaS · On-prem", "saas"),
         ("firewall-security-analyzer", "shield-check", "Xploit Firewall Security Analyzer", "Automated firewall configuration audits: CVE checks, risky-rule detection, compliance scoring against NIST, PCI DSS and vendor hardening, with evidence-backed remediation.", "Audit", "saas"),
         ("scada-simulator", "cpu", "SCADA Simulator", "A tailor-made OT cyber range with authentic PLCs and a miniature plant replica to train teams and test defenses safely.", "OT", "ot"),
@@ -69,7 +69,7 @@ def home():
       </div>
       <div class="reveal">
         <p>Xploit Security is the cybersecurity services and technology arm of the Xploit family. We protect critical infrastructure, enterprise applications and government organizations across the region and beyond, with practitioners who have run real IT and OT security programs.</p>
-        <p>We combine hands-on consulting, from penetration testing to vCISO leadership, with software we build ourselves: SafeMind for awareness, PRISM GRC for governance, Xploit Firewall Security Analyzer for firewall audits, and the SCADA Simulator for industrial cyber training and testing.</p>
+        <p>We combine hands-on consulting, from penetration testing to vCISO leadership, with software we build ourselves: SafeMind SAT for awareness, PRISM GRC for governance, Xploit Firewall Security Analyzer for firewall audits, and the SCADA Simulator for industrial cyber training and testing.</p>
         <a class="link-arrow" href="{r("about/")}">About Xploit Security {icon("arrow")}</a>
       </div>
     </div>
@@ -139,16 +139,16 @@ def home():
 
 <section class="section">
   <div class="container">
-    {section_head("Try before you buy", "Experience our platforms on your own environment.", "Every Xploit platform can be evaluated before you commit: a free trial of XFSA and a guided Proof of Concept for SafeMind and PRISM GRC.")}
+    {section_head("Try before you buy", "Experience our platforms on your own environment.", "Every Xploit platform can be evaluated before you commit: a free trial of XFSA and a guided Proof of Concept for SafeMind SAT and PRISM GRC.")}
     <div class="spot">
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/xfsa-executive-summary.webp")}" alt="XFSA firewall assessment report executive summary" width="1000" height="1089" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Free trial · Desktop application</span><h3>Xploit Firewall Security Analyzer</h3>
         <p>Evidence-based firewall configuration audits with CVE detection, risky-rule analysis and NIST / PCI DSS compliance scoring.</p>
         <div class="btn-row"><a class="btn btn-primary" href="{r("products/firewall-security-analyzer/")}#free-trial">Request a Free Trial</a><a class="btn btn-ghost" href="{r("products/firewall-security-analyzer/")}">See the XFSA firewall analyzer</a></div></div></article>
-      <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/safemind-learner-dashboard.webp")}" alt="SafeMind learner dashboard" width="770" height="852" loading="lazy" decoding="async"></div>
-        <div class="body"><span class="offer-tag">Proof of Concept</span><h3>SafeMind</h3>
+      <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/safemind-learner-dashboard.webp")}" alt="SafeMind SAT learner dashboard" width="770" height="852" loading="lazy" decoding="async"></div>
+        <div class="body"><span class="offer-tag">Proof of Concept</span><h3>SafeMind SAT</h3>
         <p>Security awareness SaaS with microlearning, unlimited phishing simulations and tips in Microsoft Teams and Slack.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">See SafeMind awareness training</a></div></div></article>
+        <div class="btn-row"><a class="btn btn-primary" href="{r("products/safemind/")}#poc">Request a SafeMind SAT POC</a><a class="btn btn-ghost" href="{r("products/safemind/")}">See SafeMind SAT awareness training</a></div></div></article>
       <article class="item reveal"><div class="pic"><img src="{r("assets/img/products/grc-dashboard.webp")}" alt="PRISM GRC CISO dashboard" width="1100" height="687" loading="lazy" decoding="async"></div>
         <div class="body"><span class="offer-tag">Proof of Concept · SaaS or on-premises</span><h3>PRISM GRC</h3>
         <p>Governance, risk and compliance in one platform: 40+ frameworks, risk registers, audits, evidence, IT/OT assets and optional AI features you control.</p>
@@ -195,5 +195,5 @@ def home():
                             for (s, n, _, _i), txt in zip(SERVICES, SVC_TEXT)]}
     ld = [org_ld, site_ld]
     return page(d, "", "Xploit Security | IT & OT Cybersecurity Consulting & SaaS",
-                "Xploit Security delivers IT and OT cybersecurity consulting, vCISO, ISO 27001, SOC 2 and CMMC compliance, ICS/SCADA security, and SaaS platforms: SafeMind, PRISM GRC and the SCADA Simulator.",
+                "Xploit Security delivers IT and OT cybersecurity consulting, vCISO, ISO 27001, SOC 2 and CMMC compliance, ICS/SCADA security, and SaaS platforms: SafeMind SAT, PRISM GRC and the SCADA Simulator.",
                 body, "home", ld, keywords="Cybersecurity Consulting, IT Cybersecurity Services, OT Cybersecurity, Industrial Cybersecurity, ICS Security, SCADA Security, vCISO Services, ISO 27001 Consulting, SOC 2 Compliance, CMMC Consulting, Cybersecurity GRC Software, Cybersecurity Awareness SaaS, SCADA Simulator")

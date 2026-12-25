@@ -95,7 +95,7 @@ SERVICES = [
     ("post-quantum-cryptography-assessment", "Post-Quantum Cryptography Assessment", "PQC gap assessment and readiness", "atom"),
 ]
 PRODUCTS = [
-    ("safemind", "SafeMind", "Security awareness SaaS", "graduation", "SaaS"),
+    ("safemind", "SafeMind SAT", "Security Awareness Training", "graduation", "SaaS"),
     ("prism-grc", "PRISM GRC", "GRC platform, SaaS or on-premises", "layers", "SaaS · On-prem"),
     ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit & compliance", "shield-check", "Audit"),
     ("ot-attack-scenarios", "OT Cyber Attack Scenarios", "Free OT awareness range", "radar", "Free"),
@@ -161,7 +161,7 @@ def header(depth, active):
                 <div><span class="eyebrow">Try before you buy</span><h3>Free trial &amp; POCs</h3>
                 <ul class="check-list" style="margin-top:12px">
                   <li><a href="{r("products/firewall-security-analyzer/")}#free-trial">XFSA: Request a Free Trial</a></li>
-                  <li><a href="{r("products/safemind/")}#poc">SafeMind: Request a POC</a></li>
+                  <li><a href="{r("products/safemind/")}#poc">SafeMind SAT: Request a POC</a></li>
                   <li><a href="{r("products/prism-grc/")}#poc">PRISM GRC: Request a POC</a></li>
                 </ul></div>
                 <a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Free OT Attack Scenarios {icon("external")}</a>
@@ -209,7 +209,7 @@ def footer(depth):
     <div class="footer-grid">
       <div class="footer-about">
         <a class="brand" href="{r("")}" aria-label="Xploit Security home"><img src="{r("assets/img/brand/xploit-mark.png")}" alt="" width="40" height="40" loading="lazy"><span class="brand-text"><strong>XPLOIT</strong><span>SECURITY</span></span></a>
-        <p>Xploit Security delivers IT and OT cybersecurity consulting, compliance and assessment services, and builds the SafeMind, PRISM GRC, Xploit Firewall Security Analyzer and SCADA Simulator platforms. Headquartered in Dubai, serving clients worldwide.</p>
+        <p>Xploit Security delivers IT and OT cybersecurity consulting, compliance and assessment services, and builds the SafeMind SAT, PRISM GRC, Xploit Firewall Security Analyzer and SCADA Simulator platforms. Headquartered in Dubai, serving clients worldwide.</p>
         <div class="footer-contact">
           <a href="mailto:{SITE["email"]}">{icon("mail")}{SITE["email"]}</a>
           <a href="{SITE["wa"]}" target="_blank" rel="noopener">{icon("message")}WhatsApp {SITE["wa_display"]}</a>
@@ -223,7 +223,7 @@ def footer(depth):
         <li><a href="{r("faq/")}">FAQ</a></li>
         <li><a href="{r("contact/")}">Contact</a></li>
         <li><a href="{r("products/firewall-security-analyzer/")}#free-trial">XFSA free trial</a></li>
-        <li><a href="{r("products/safemind/")}#poc">SafeMind POC</a></li>
+        <li><a href="{r("products/safemind/")}#poc">SafeMind SAT POC</a></li>
         <li><a href="{r("products/prism-grc/")}#poc">PRISM GRC POC</a></li>
         <li><a href="{r("contact/?type=consulting")}">Request a Consultation</a></li>
         <li><a href="{SITE["academy"]}" target="_blank" rel="noopener">Xploit Academy</a></li>
@@ -240,7 +240,7 @@ def footer(depth):
 ORG_LD = {
     "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": SITE["domain"] + "/#org",
     "name": "Xploit Security", "legalName": "Xploit Cyber Security Services", "url": SITE["domain"] + "/",
-    "description": "IT and OT cybersecurity consulting, vCISO, compliance and security platforms (SafeMind, PRISM GRC, Xploit Firewall Security Analyzer, SCADA Simulator), headquartered in Dubai, UAE.",
+    "description": "IT and OT cybersecurity consulting, vCISO, compliance and security platforms (SafeMind SAT, PRISM GRC, Xploit Firewall Security Analyzer, SCADA Simulator), headquartered in Dubai, UAE.",
     "logo": {"@type": "ImageObject", "@id": SITE["domain"] + "/#logo", "url": SITE["domain"] + "/assets/img/brand/icon-512.png", "width": 512, "height": 512},
     "image": SITE["domain"] + SITE["og_image"],
     "email": SITE["email"], "telephone": "+1-407-307-4965",
@@ -433,8 +433,8 @@ def zshot(depth, name, alt, caption, group, w, h, chip=None, frame=True, cls="")
 
 # ---- Product data sheets (hosted on Cloudflare R2, custom domain only) ----
 DATASHEETS = {
-    "safemind": ("SafeMind data sheet", "https://downloads.xploit-security.com/SafeMind-Data-Sheet.pdf", 0.9,
-                 "A two-minute overview of SafeMind: microlearning, phishing simulations, Teams and Slack tips, reporting and pricing tiers."),
+    "safemind": ("SafeMind SAT data sheet", "https://downloads.xploit-security.com/SafeMind-Data-Sheet.pdf", 0.9,
+                 "A two-minute overview of SafeMind SAT: microlearning, phishing simulations, Teams and Slack tips, reporting and pricing tiers."),
     "prism-grc": ("PRISM GRC data sheet", "https://downloads.xploit-security.com/Xploit%20GRC%20data%20sheet.pdf", 1.3,
                    "Features, supported frameworks, AI features you control, and SaaS or on-premises deployment options."),
     "firewall-security-analyzer": ("XFSA data sheet", "https://downloads.xploit-security.com/XFSA%20Data%20Sheet.pdf", 1.7,

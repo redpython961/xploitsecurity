@@ -16,8 +16,8 @@ def other_products(d, exclude):
 def safemind():
     d = 2
     path = "products/safemind/"
-    crumbs = [("Products", "products/"), ("SafeMind", path)]
-    btns = f'<a class="btn btn-primary" href="#poc">Request a SafeMind POC {icon("arrow")}</a><a class="btn btn-ghost" href="#pricing">See pricing</a>' + datasheet_btn("safemind")
+    crumbs = [("Products", "products/"), ("SafeMind SAT", path)]
+    btns = f'<a class="btn btn-primary" href="#poc">Request a SafeMind SAT POC {icon("arrow")}</a><a class="btn btn-ghost" href="#pricing">See pricing</a>' + datasheet_btn("safemind")
     side = '''<h3>Demo inbox</h3>
 <div style="border:1px solid var(--line-2);border-radius:12px;padding:16px;background:var(--bg-2)">
 <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--text-3)"><span>IT Helpdesk</span><span>09:41</span></div>
@@ -26,23 +26,23 @@ def safemind():
 <p class="small" style="margin-bottom:14px">Dear user, verify your account now to keep your access.</p>
 <div style="display:flex;gap:8px"><span class="chip red">Verify now</span><span class="chip" style="border-color:rgba(34,197,94,.4);color:#86efac">Report phishing ✓</span></div>
 </div><p class="note">This email landed in your inbox. What do you do?</p>'''
-    hero = page_hero(d, crumbs, "SafeMind · Security awareness SaaS", "Your firewall can't stop a click.",
+    hero = page_hero(d, crumbs, "SafeMind SAT · Security Awareness Training", "Your firewall can't stop a click.",
                      "Build real defensive reflexes across your workforce with microlearning, realistic phishing simulations and tips delivered in Microsoft Teams and Slack.", btns, side)
-    hero = hero.replace('<span class="eyebrow ">SafeMind', '<a class="hero-offer" href="#poc"><b>POC</b> Pilot SafeMind with your own team →</a><br><span class="eyebrow ">SafeMind', 1)
-    sm_form = lead_form("safemind-poc", "Proof of Concept (POC) request", "SafeMind", "Request a SafeMind POC",
-                        "Tell us about your organization and we'll scope a proof of concept.", "Request a SafeMind POC",
-                        "Thank you, your SafeMind POC request has been received.",
+    hero = hero.replace('<span class="eyebrow ">SafeMind SAT', '<a class="hero-offer" href="#poc"><b>POC</b> Pilot SafeMind SAT with your own team →</a><br><span class="eyebrow ">SafeMind SAT', 1)
+    sm_form = lead_form("safemind-poc", "Proof of Concept (POC) request", "SafeMind SAT", "Request a SafeMind SAT POC",
+                        "Tell us about your organization and we'll scope a proof of concept.", "Request a SafeMind SAT POC",
+                        "Thank you, your SafeMind SAT POC request has been received.",
                         [("Number of employees", "emp", ["25–100", "101–500", "501–1,000", "1,001–5,000", "5,000+"]),
                          ("Collaboration platform", "collab", ["Microsoft Teams", "Slack", "Both", "Neither"])])
     sm_poc = f"""<section class="section" id="poc"><div class="container"><div class="offer">
 <div class="reveal"><span class="badge">{icon("graduation")} Proof of Concept</span>
-<h2>See SafeMind work with your own people.</h2>
-<p class="lead">Arrange a SafeMind Proof of Concept (POC) and evaluate the platform in your environment before you commit.</p>
+<h2>See SafeMind SAT work with your own people.</h2>
+<p class="lead">Arrange a SafeMind SAT Proof of Concept (POC) and evaluate the platform in your environment before you commit.</p>
 <ol class="steps-mini">
 <li><span><strong>Experience the platform</strong>Explore the learner and administrator experience first-hand.</span></li>
 <li><span><strong>Explore awareness capabilities</strong>Try microlearning, phishing simulations and Teams/Slack tips.</span></li>
 <li><span><strong>Evaluate fit</strong>Assess features, reporting and suitability for your organization.</span></li>
-<li><span><strong>Build security culture</strong>Understand how SafeMind supports employee awareness and a stronger security culture.</span></li>
+<li><span><strong>Build security culture</strong>Understand how SafeMind SAT supports employee awareness and a stronger security culture.</span></li>
 </ol>
 <div class="trust-row"><span>{icon("check")}Guided by our team</span><span>{icon("check")}Your users, your scenarios</span><span>{icon("check")}No long-term commitment</span></div>
 </div>
@@ -64,7 +64,7 @@ def safemind():
 </div></section>
 
 <section class="section section-alt"><div class="container">
-{section_head("How SafeMind works", "One program that keeps people sharp.", "SafeMind combines concise lessons with hands-on practice in a continuous cycle, so awareness turns into everyday habit, at work and at home.")}
+{section_head("How SafeMind SAT works", "One program that keeps people sharp.", "SafeMind SAT combines concise lessons with hands-on practice in a continuous cycle, so awareness turns into everyday habit, at work and at home.")}
 <div class="cycle reveal">
 <div><strong data-n="01">Phish</strong><p>Send realistic attacks in a safe, controlled environment.</p></div>
 <div><strong data-n="02">Train</strong><p>Deliver short lessons that build recognition skills.</p></div>
@@ -85,21 +85,21 @@ def safemind():
 <div class="reveal"><span class="eyebrow">Microlearning</span><h2>Bite-sized lessons for busy schedules.</h2>
 <p>100+ practical lessons, updated to reflect the latest threats. Organizations can also add their own awareness content tailored to internal policies, industry requirements or compliance regulations.</p>
 {checks(["Information system security", "Social engineering and deception techniques", "Identifying phishing, scams and malware", "Passwords and account protection", "Safe use of computers and the internet", "Secure remote and in-office working", "Device (USB, mobile) and public Wi-Fi security", "Online safety for children and families", "Real-world incident response strategies"], "cols-2")}</div>
-{shot(d, "safemind-learner-dashboard", "SafeMind learner dashboard showing courses in progress, new enrollments and phishing results, including a 42.9 percent phish-prone rate", "Learner dashboard, with sample data", w=770, h=852)}
+{shot(d, "safemind-learner-dashboard", "SafeMind SAT learner dashboard showing courses in progress, new enrollments and phishing results, including a 42.9 percent phish-prone rate", "Learner dashboard, with sample data", w=770, h=852)}
 </div></div></section>
 
 <section class="section"><div class="container"><div class="split reverse">
 <div class="reveal"><span class="eyebrow">Reporting &amp; tracking</span><h2>Measure security behavior over time.</h2>
 <p>Role-based, tiered access to reports gives administrators, managers and executives the view they need.</p>
 {checks(["Lesson completion and assessment pass rates", "Phishing susceptibility per campaign: emails sent, content opened, links clicked, information submitted", "Learner engagement by individual or group", "Risk overview by individual, department or the entire organization"])}</div>
-{shot(d, "safemind-admin-overview", "SafeMind administrator overview with ring charts of training status and results", "Administrator overview, with sample data", w=938, h=406)}
+{shot(d, "safemind-admin-overview", "SafeMind SAT administrator overview with ring charts of training status and results", "Administrator overview, with sample data", w=938, h=406)}
 </div></div></section>
 
 <section class="section section-alt"><div class="container">
-{section_head("Microsoft Teams &amp; Slack integration", "Awareness reaches people where they already work.", "The SafeMind bot sends visual awareness tips straight to employees in Microsoft Teams and Slack, with regular reminders that keep security top of mind between training sessions.")}
+{section_head("Microsoft Teams &amp; Slack integration", "Awareness reaches people where they already work.", "The SafeMind SAT bot sends visual awareness tips straight to employees in Microsoft Teams and Slack, with regular reminders that keep security top of mind between training sessions.")}
 <div class="grid grid-2">
-{shot(d, "safemind-teams", "Illustration: the SafeMind bot in Microsoft Teams sending a weekly tip on spotting a lookalike email domain", "SafeMind tips in Microsoft Teams (illustration)", frame=False, w=1200, h=820)}
-{shot(d, "safemind-slack", "Illustration: the SafeMind bot in a Slack channel sharing image tips on passphrases and QR code phishing", "SafeMind tips in Slack (illustration)", frame=False, w=1200, h=820)}
+{shot(d, "safemind-teams", "Illustration: the SafeMind SAT bot in Microsoft Teams sending a weekly tip on spotting a lookalike email domain", "SafeMind SAT tips in Microsoft Teams (illustration)", frame=False, w=1200, h=820)}
+{shot(d, "safemind-slack", "Illustration: the SafeMind SAT bot in a Slack channel sharing image tips on passphrases and QR code phishing", "SafeMind SAT tips in Slack (illustration)", frame=False, w=1200, h=820)}
 </div></div></section>
 
 <section class="section"><div class="container">
@@ -129,13 +129,13 @@ def safemind():
 <div class="kpi-row"><div><strong>325</strong><span>phishing campaigns</span></div><div><strong>75,000+</strong><span>simulated emails sent</span></div><div><strong>100+</strong><span>learning videos</span></div></div>
 </div>
 <div class="reveal"><blockquote class="quote">“We deployed multiple sophisticated and compelling scenarios using a variety of techniques, but detected no signs of compromise. The entire phishing campaign had to be redesigned from scratch.”<footer>The returning red team</footer></blockquote>
-<p class="note">Results reported by SafeMind for one client. Your results may differ.</p></div>
+<p class="note">Results reported by SafeMind SAT for one client. Your results may differ.</p></div>
 </div></div></section>
 
 <section class="section section-alt" id="pricing"><div class="container">
 {section_head("Pricing", "Simple per-user pricing.", "Prices are per user per month, based on a 12-month commitment. The more people you protect, the lower your rate.")}
 <div class="split" style="align-items:start">
-<div class="table-wrap reveal"><table class="data"><caption class="sr-only">SafeMind pricing tiers</caption><thead><tr><th scope="col">Level</th><th scope="col">Users</th><th scope="col">USD / user / month</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="table-wrap reveal"><table class="data"><caption class="sr-only">SafeMind SAT pricing tiers</caption><thead><tr><th scope="col">Level</th><th scope="col">Users</th><th scope="col">USD / user / month</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="reveal">
 <div class="calc" id="sm-calc">
 <label for="sm-users">How many users do you have? <span class="calc-users">250</span></label>
@@ -146,12 +146,12 @@ def safemind():
 <div style="height:20px"></div>
 {checks(["Organizations with over 5,000 users receive a customized quotation", "10% discount for 3-year contracts", "Onboarding support included", "Add your own awareness content, tailored to your policies and regulations"])}
 </div></div></div></section>
-''' + datasheet_band("safemind", "SafeMind") + other_products(d, "safemind") + cta_band(d, "Find out who would click before an attacker does.", "Arrange a SafeMind Proof of Concept and see how your workforce responds, before you commit.", ("Request a SafeMind POC", "contact/?type=poc&interest=safemind"), ("See pricing", "products/safemind/#pricing")) + sticky_cta("SafeMind: pilot it with your own team", "Request a SafeMind POC", "#poc")
-    desc = "SafeMind is a cybersecurity awareness SaaS platform: 100+ microlearning lessons, unlimited realistic phishing simulations, AI-powered learning journeys, reporting, and tips in Microsoft Teams and Slack."
+''' + datasheet_band("safemind", "SafeMind SAT") + other_products(d, "safemind") + cta_band(d, "Find out who would click before an attacker does.", "Arrange a SafeMind SAT Proof of Concept and see how your workforce responds, before you commit.", ("Request a SafeMind SAT POC", "contact/?type=poc&interest=safemind"), ("See pricing", "products/safemind/#pricing")) + sticky_cta("SafeMind SAT: pilot it with your own team", "Request a SafeMind SAT POC", "#poc")
+    desc = "SafeMind SAT is a cybersecurity awareness SaaS platform: 100+ microlearning lessons, unlimited realistic phishing simulations, AI-powered learning journeys, reporting, and tips in Microsoft Teams and Slack."
     offers = {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "1.80", "highPrice": "3.40", "description": "Per user per month, 12-month commitment"}
-    return path, page(d, path, "SafeMind: Security Awareness Training SaaS", desc, body, "sp",
-                      prod_ld("SafeMind", desc, path, "SecurityApplication", offers), crumbs,
-                      keywords="Cybersecurity Awareness SaaS, security awareness training, phishing simulation, SafeMind, Microsoft Teams security awareness, microlearning")
+    return path, page(d, path, "SafeMind SAT: Security Awareness Training SaaS", desc, body, "sp",
+                      prod_ld("SafeMind SAT", desc, path, "SecurityApplication", offers), crumbs,
+                      keywords="Cybersecurity Awareness SaaS, security awareness training, phishing simulation, SafeMind SAT, Microsoft Teams security awareness, microlearning")
 
 # ---------------------------------------------------------------------------
 def grc():
@@ -527,9 +527,9 @@ def products_hub():
     btns = f'<a class="btn btn-primary" href="{url(d, "products/firewall-security-analyzer/")}#free-trial">XFSA Free Trial {icon("arrow")}</a><a class="btn btn-ghost" href="{url(d, "contact/?type=poc")}">Request a POC</a>'
     hero = page_hero(d, crumbs, "Cybersecurity products", "Platforms that make security stick.",
                      "Commercial SaaS and practical industrial cybersecurity solutions, built by the same practitioners who deliver our services.", btns,
-                     f'<h3>Portfolio</h3>{checks(["SafeMind: awareness SaaS", "PRISM GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
+                     f'<h3>Portfolio</h3>{checks(["SafeMind SAT: awareness SaaS", "PRISM GRC: SaaS or on-premises", "Firewall Security Analyzer: firewall audits", "SCADA Simulator: OT awareness & testing", "OT Attack Scenarios: free"], "cyan")}', ot=True, eyebrow_cyan=True)
     blocks = [
-        ("safemind", "SafeMind", "Security awareness SaaS", "Microlearning, unlimited phishing simulations, AI-powered learning journeys, reporting and Microsoft Teams and Slack tips.", "safemind-admin-overview", 938, 406),
+        ("safemind", "SafeMind SAT", "Security awareness SaaS", "Microlearning, unlimited phishing simulations, AI-powered learning journeys, reporting and Microsoft Teams and Slack tips.", "safemind-admin-overview", 938, 406),
         ("prism-grc", "PRISM GRC", "Governance, risk &amp; compliance platform", "40+ frameworks, risk registers, audits, evidence, IT/OT assets, workflows and executive dashboards, with optional AI features you control. SaaS or on-premises.", "grc-dashboard", 1100, 687),
         ("firewall-security-analyzer", "Xploit Firewall Security Analyzer", "Firewall configuration audit &amp; compliance", "Automated firewall audits with CVE detection, risky-rule analysis, compliance scoring against NIST SP 800-53 and PCI DSS, and evidence-backed remediation.", "xfsa-executive-summary", 1000, 1089),
         ("scada-simulator", "SCADA Simulator", "OT awareness &amp; testing platform", "Authentic PLCs, Level 0 devices and a miniature plant replica for hands-on training and attack testing.", "scada-plc-level0", 1000, 673),
@@ -539,16 +539,16 @@ def products_hub():
     for i, (s, n, sub, t, img, w, h) in enumerate(blocks):
         vis = shot(d, img, f"{n} product screen", None, frame=(img and img.startswith(("grc", "safemind"))), w=w, h=h) if img else f'<div class="grid grid-2 reveal"><div class="unit"><div class="meta"><span>UNIT-02 · REMOTE ACCESS</span><span>9 MIN</span></div><h3>The Vendor Who Called Twice</h3></div><div class="unit"><div class="meta"><span>UNIT-08 · ACCESS CONTROL</span><span>8 MIN</span></div><h3>Default Passwords Expose Critical Systems</h3></div><div class="unit"><div class="meta"><span>UNIT-09 · PHYSICAL</span><span>8 MIN</span></div><h3>The Fake Maintenance Technician</h3></div><div class="unit"><div class="meta"><span>UNIT-10 · REMOTE ACCESS</span><span>9 MIN</span></div><h3>Compromised Vendor Remote Access</h3></div></div>'
         offers = {"firewall-security-analyzer": ("Request a Free Trial", url(d, "products/firewall-security-analyzer/") + "#free-trial"),
-                  "safemind": ("Request a SafeMind POC", url(d, "products/safemind/") + "#poc"),
+                  "safemind": ("Request a SafeMind SAT POC", url(d, "products/safemind/") + "#poc"),
                   "prism-grc": ("Request a GRC POC", url(d, "products/prism-grc/") + "#poc"),
                   "scada-simulator": ("Request a demo", url(d, "contact/?type=demo&interest=scada-simulator"))}
         primary = f'<a class="btn btn-cyan" href="{SITE["range"]}" target="_blank" rel="noopener">Explore Free OT Attack Scenarios {icon("external")}</a>' if s == "ot-attack-scenarios" else f'<a class="btn btn-primary" href="{offers[s][1]}">{offers[s][0]}</a>'
         out += f'''<div class="split {"reverse" if i % 2 else ""}" style="margin-bottom:96px"><div class="reveal"><span class="eyebrow {"cyan" if s in ("scada-simulator","ot-attack-scenarios") else ""}">{sub}</span><h2>{n}</h2><p class="lead">{t}</p><div class="btn-row"><a class="btn btn-ghost" href="{url(d, "products/"+s+"/")}">{link_label("products/"+s+"/", n)} {icon("arrow")}</a>{primary}{datasheet_btn(s) if s in DATASHEETS else ""}</div></div>{vis}</div>'''
-    body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind or PRISM GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
+    body = hero + f'<section class="section"><div class="container">{out}</div></section>' + cta_band(d, "Want to evaluate a platform?", "Request a free XFSA trial, a SafeMind SAT or PRISM GRC Proof of Concept, or a SCADA Simulator demo.", ("Contact Xploit", "contact/?type=poc"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Xploit Security products",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": abs_url(f"products/{s}/")} for i, (s, n, _, _, _) in enumerate(PRODUCTS)]}
-    return path, page(d, path, "Products: SafeMind, PRISM GRC, SCADA Simulator",
-                      "Xploit Security products: SafeMind awareness SaaS, PRISM GRC, Xploit Firewall Security Analyzer, the SCADA Simulator OT cyber range, and free OT attack scenarios.",
+    return path, page(d, path, "Products: SafeMind SAT, PRISM GRC, SCADA Simulator",
+                      "Xploit Security products: SafeMind SAT awareness SaaS, PRISM GRC, Xploit Firewall Security Analyzer, the SCADA Simulator OT cyber range, and free OT attack scenarios.",
                       body, "sp", ld, crumbs, keywords="Cybersecurity GRC Software, Cybersecurity Awareness SaaS, SCADA Simulator, OT cyber range, security products")
 
 ALL = [products_hub, safemind, grc, scenarios, scada]
