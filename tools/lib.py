@@ -1,7 +1,7 @@
 """Shared layout, components and icons for the Xploit Security static site generator."""
 import json, html, re
 
-from seo import META as SEO_META, SOCIAL_PROFILES, LINK_LABELS
+from seo import META as SEO_META, SOCIAL_PROFILES, LINK_LABELS, KEYWORDS, LEADS, IMAGE_ALT
 
 SITE = {
     "name": "Xploit Security",
@@ -77,9 +77,9 @@ _P = {
 }
 
 def icon(name, cls=""):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_P[name]}</svg>'
+    return f'<svg class="{cls}" data-icon="{esc(name)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_P[name]}</svg>'
 
-WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>'
+WA_SVG = '<svg data-icon="whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>'
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -144,7 +144,7 @@ def header(depth, active):
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{r("")}" aria-label="Xploit Security home">
-      <img src="{r("assets/img/brand/xploit-mark.png")}" alt="" width="40" height="40">
+      <img src="{r("assets/img/brand/xploit-mark.png")}" alt="Xploit Security red and white X logo" width="40" height="40">
       <span class="brand-text"><strong>XPLOIT</strong><span>SECURITY</span></span>
     </a>
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{icon("menu")}</button>
@@ -155,10 +155,10 @@ def header(depth, active):
           <button class="nav-link" aria-expanded="false" aria-controls="mega-sp"{' aria-current="page"' if active=="sp" else ""}>Services &amp; Products {icon("chev")}</button>
           <div class="mega" id="mega-sp">
             <div class="container mega-inner">
-              <div class="mega-col"><h4><a href="{r("services/")}">Cybersecurity Services →</a></h4><ul>{svc}</ul></div>
-              <div class="mega-col"><h4><a href="{r("products/")}">Cybersecurity Products →</a></h4><ul>{prd}</ul></div>
+              <div class="mega-col"><div class="nav-section-label"><a href="{r("services/")}">Cybersecurity Services →</a></div><ul>{svc}</ul></div>
+              <div class="mega-col"><div class="nav-section-label"><a href="{r("products/")}">Cybersecurity Products →</a></div><ul>{prd}</ul></div>
               <div class="mega-feature">
-                <div><span class="eyebrow">Try before you buy</span><h3>Free trial &amp; POCs</h3>
+                <div><span class="eyebrow">Try before you buy</span><div class="nav-feature-label">Free trial &amp; POCs</div>
                 <ul class="check-list" style="margin-top:12px">
                   <li><a href="{r("products/firewall-security-analyzer/")}#free-trial">XFSA: Request a Free Trial</a></li>
                   <li><a href="{r("products/safemind/")}#poc">SafeMind SAT: Request a POC</a></li>
@@ -208,7 +208,7 @@ def footer(depth):
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="brand" href="{r("")}" aria-label="Xploit Security home"><img src="{r("assets/img/brand/xploit-mark.png")}" alt="" width="40" height="40" loading="lazy"><span class="brand-text"><strong>XPLOIT</strong><span>SECURITY</span></span></a>
+        <a class="brand" href="{r("")}" aria-label="Xploit Security home"><img src="{r("assets/img/brand/xploit-mark.png")}" alt="Xploit Security red and white X logo" width="40" height="40" loading="lazy"><span class="brand-text"><strong>XPLOIT</strong><span>SECURITY</span></span></a>
         <p>Xploit Security delivers IT and OT cybersecurity consulting, compliance and assessment services, and builds the SafeMind SAT, PRISM GRC, Xploit Firewall Security Analyzer and SCADA Simulator platforms. Headquartered in Dubai, serving clients worldwide.</p>
         <div class="footer-contact">
           <a href="mailto:{SITE["email"]}">{icon("mail")}{SITE["email"]}</a>
@@ -216,9 +216,9 @@ def footer(depth):
         </div>
         <a class="academy-link" href="{SITE["academy"]}" target="_blank" rel="noopener"><div><span>Training</span><strong>Training → Xploit Academy</strong></div>{icon("external")}</a>
       </div>
-      <div><h4>Services</h4><ul><li><a href="{r("services/")}">All services</a></li>{svc}</ul></div>
-      <div><h4>Products</h4><ul><li><a href="{r("products/")}">All products</a></li>{prd}</ul></div>
-      <div><h4>Company</h4><ul>
+      <div><div class="footer-section-label">Services</div><ul><li><a href="{r("services/")}">All services</a></li>{svc}</ul></div>
+      <div><div class="footer-section-label">Products</div><ul><li><a href="{r("products/")}">All products</a></li>{prd}</ul></div>
+      <div><div class="footer-section-label">Company</div><ul>
         <li><a href="{r("about/")}">About</a></li>
         <li><a href="{r("faq/")}">FAQ</a></li>
         <li><a href="{r("contact/")}">Contact</a></li>
@@ -249,7 +249,7 @@ ORG_LD = {
     "areaServed": [{"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Saudi Arabia"}, "Worldwide"],
     "knowsAbout": ["IT cybersecurity", "OT and industrial cybersecurity", "IEC 62443", "Virtual CISO (vCISO)", "ISO 27001", "SOC 2", "CMMC", "Penetration testing", "Security awareness", "Governance, risk and compliance"],
     "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": SITE["email"], "telephone": "+1-407-307-4965", "availableLanguage": ["English", "Arabic"]}],
-    "sameAs": [u for u in [SITE["academy"]] + SOCIAL_PROFILES if u],
+    "sameAs": [u for u in SOCIAL_PROFILES if u],
 }
 
 def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots="index,follow", keywords=""):
@@ -270,6 +270,53 @@ def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots
             lds[0] = x          # page supplies a richer Organization node
         else:
             lds.append(x)
+    if path in SEO_META:
+        keywords = ", ".join(KEYWORDS[path])
+        if path == "faq/":
+            body = body.replace("Everything you need to know about Xploit Security, our services and our products.", "Find answers to common cyber security questions about Xploit Security, our services and our products.", 1)
+        elif path == "contact/":
+            body = body.replace("Request an XFSA free trial, a SafeMind SAT or PRISM GRC proof of concept, or a consultation with our team.", "Request a cybersecurity consultation with our team, an XFSA free trial, or a SafeMind SAT or PRISM GRC proof of concept.", 1)
+        else:
+            body, count = re.subn(r'(<p class="lead">).*?(</p>)', lambda m: m[1] + esc(LEADS[path]) + m[2], body, count=1, flags=re.S)
+            assert count == 1, f"Missing lead on {path}"
+    if robots.startswith("index"):
+        # Existing image metadata and rich entities are retained; give each page a stable identity.
+        website = SITE["domain"] + "/#website"
+        org = SITE["domain"] + "/#org"
+        wp = next((x for x in lds if x.get("@type") in ("AboutPage", "ContactPage", "FAQPage")), None)
+        if wp is None:
+            wp = {"@context": "https://schema.org", "@type": "CollectionPage" if path in ("services/", "products/") else "WebPage"}
+            lds.append(wp)
+        wp.update({"@id": canon + "#webpage", "url": canon, "name": title, "description": desc,
+                   "inLanguage": "en", "isPartOf": {"@id": website}, "publisher": {"@id": org}})
+        if not any(x.get("@id") == website for x in lds):
+            lds.append({"@context": "https://schema.org", "@type": "WebSite", "@id": website,
+                        "name": SITE["name"], "url": SITE["domain"] + "/", "publisher": {"@id": org}, "inLanguage": "en"})
+        for x in lds:
+            typ = x.get("@type")
+            if typ == "BreadcrumbList":
+                x["@id"] = canon + "#breadcrumb"
+                wp["breadcrumb"] = {"@id": x["@id"]}
+            elif typ in ("Service", "ItemList", "SoftwareApplication") or typ == ["SoftwareApplication", "Product"]:
+                x.setdefault("@id", canon + ("#service" if typ == "Service" else "#list" if typ == "ItemList" else "#product"))
+                wp["mainEntity"] = {"@id": x["@id"]}
+                if typ != "ItemList":
+                    x["mainEntityOfPage"] = {"@id": wp["@id"]}
+        if wp.get("@type") in ("AboutPage", "ContactPage"):
+            wp["about"] = {"@id": org}
+        if not path:
+            wp["about"] = {"@id": org}
+    # Match descriptions to the actual image assets, including shared screenshots.
+    def reviewed_image(m):
+        tag = m.group(0)
+        src = re.search(r'src="[^"]*/([^/"]+)\.(?:webp|png)"', tag)
+        if src and src[1] in IMAGE_ALT:
+            alt = 'alt="' + esc(IMAGE_ALT[src[1]]) + '"'
+            if re.search(r'alt="[^"]*"', tag):
+                return re.sub(r'alt="[^"]*"', lambda _: alt, tag, count=1)
+            return tag[:-1] + " " + alt + ">"
+        return tag
+    body = re.sub(r'<img\b[^>]*>', reviewed_image, body)
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     hreflang = (f'\n<link rel="alternate" hreflang="en" href="{canon}">\n<link rel="alternate" hreflang="x-default" href="{canon}">'
                 if robots.startswith("index") else "")
@@ -292,12 +339,14 @@ def page(depth, path, title, desc, body, active="", ld=None, crumbs=None, robots
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{SITE["domain"]}{SITE["og_image"]}">
+<meta property="og:image:alt" content="Xploit Security graphic: Securing IT, Protecting OT, Enabling Trust">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE["domain"]}{SITE["og_image"]}">
+<meta name="twitter:image:alt" content="Xploit Security graphic: Securing IT, Protecting OT, Enabling Trust">
 <link rel="icon" href="{r}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="{r}assets/img/brand/apple-touch-icon.png">
@@ -362,6 +411,7 @@ def cta_band(depth, title, text, primary=("Talk to us", "contact/"), secondary=N
 <p class="note">Or email <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p></div></div></section>'''
 
 def page_hero(depth, crumbs, eyebrow, h1, lead, buttons, side="", ot=False, eyebrow_cyan=False):
+    side = re.sub(r"<(/?)h3(?=[ >])", r"<\1h2", side)
     return f'''<section class="page-hero grid-bg {"ot" if ot else ""}"><div class="container">
 {breadcrumb(depth, crumbs)}
 <div class="page-hero-grid"><div>

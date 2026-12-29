@@ -12,6 +12,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from lib import SITE, pfile, abs_url
+from seo import META
 import pages_home, pages_services, pages_products, pages_xfsa, pages_company, pages_downloads
 
 def write(rel_path, content):
@@ -49,6 +50,15 @@ def main():
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE['domain']}/sitemap.xml\n")
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("# Xploit Security\n\n> Dubai, UAE-based IT and OT cybersecurity consulting and cybersecurity product provider.\n\n")
+        for heading, group in (("Company", ("", "about/", "faq/", "contact/")), ("Services", tuple(p for p in META if p.startswith("services/"))), ("Products", tuple(p for p in META if p.startswith("products/")))):
+            f.write("## " + heading + "\n\n")
+            for p in group:
+                title, description = META[p]
+                f.write(f"- [{title.split(' | ')[0]}]({abs_url(p)}): {description}\n")
+            f.write("\n")
+        f.write("## Related resources\n\n- [Xploit Academy](https://www.xploitacademy.com/): Cybersecurity training.\n")
     with open(os.path.join(ROOT, "site.webmanifest"), "w") as f:
         json.dump({"name": "Xploit Security", "short_name": "Xploit", "start_url": "/", "display": "standalone",
                    "background_color": "#07090d", "theme_color": "#07090d",
