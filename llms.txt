@@ -1,0 +1,34 @@
+# Xploit Security
+
+> Dubai, UAE-based IT and OT cybersecurity consulting and cybersecurity product provider.
+
+## Company
+
+- [Cyber Security Services Dubai: IT & OT Security](https://xploit-security.com/): Explore cyber security services in Dubai, from IT/OT consulting to vCISO, compliance and security platforms that strengthen resilience.
+- [Cybersecurity Company in Dubai: About Our Team](https://xploit-security.com/about/): Meet a cybersecurity company in Dubai providing IT, OT consulting, compliance and software for enterprises and critical infrastructure.
+- [Cyber Security Questions: Services & Products](https://xploit-security.com/faq/): Get answers to key cyber security questions about vCISO, IT and OT assessments, compliance, SafeMind SAT, PRISM GRC and XFSA platforms.
+- [Cybersecurity Consultation & Demo Requests](https://xploit-security.com/contact/): Request a cybersecurity consultation with our team in Dubai, or arrange an XFSA free trial, SafeMind SAT or PRISM GRC proof of concept.
+
+## Services
+
+- [Cyber Security Services UAE: IT & OT Consulting](https://xploit-security.com/services/): Explore cyber security services in the UAE, with vCISO, penetration testing, industrial security, audits, compliance and PQC readiness.
+- [Cybersecurity Consulting Services & Risk Advice](https://xploit-security.com/services/cybersecurity-consulting/): Cybersecurity consulting services cover strategy, governance, data privacy, cloud design reviews and risk management for organizations.
+- [vCISO Services: Fractional Security Leadership](https://xploit-security.com/services/vciso/): Get vCISO services for fractional security leadership, board reporting, governance and compliance with ISO 27001, SOC 2 and CMMC rules.
+- [IT Security Services: Pen Tests & Cloud Audits](https://xploit-security.com/services/it-cybersecurity/): Explore IT security services covering web, mobile, IoT and API penetration testing, cloud security audits and vulnerability management.
+- [OT Cybersecurity for Industrial & SCADA Systems](https://xploit-security.com/services/ot-industrial-cybersecurity/): Protect industrial plants with OT cybersecurity, ICS and SCADA assessments, OT penetration testing and IEC 62443 or NCA OTCC readiness.
+- [Cybersecurity Compliance Services & Risk Advice](https://xploit-security.com/services/compliance-risk-management/): Discover cybersecurity compliance services for ISO 27001, SOC 2, CMMC and PCI DSS, with risk management for UAE and Saudi requirements.
+- [Cyber Security Audit & Risk Assessment Services](https://xploit-security.com/services/security-assessments-audits/): Plan a cyber security audit with gap assessments, internal audits and security reviews across IT, cloud and OT, all tracked to closure.
+- [Quantum Safe Encryption: PQC Readiness Review](https://xploit-security.com/services/post-quantum-cryptography-assessment/): Prepare for quantum safe encryption with cryptographic discovery, quantum risk assessments and a migration roadmap for your IT systems.
+
+## Products
+
+- [Cyber Security Products for IT & Industrial OT](https://xploit-security.com/products/): Explore cyber security products for IT/OT, with SafeMind SAT, PRISM GRC, XFSA firewall auditing, SCADA Simulator and free OT scenarios.
+- [Security Awareness Training Software: SafeMind](https://xploit-security.com/products/safemind/): SafeMind SAT security awareness training software offers microlearning, phishing simulations and IT tips via Microsoft Teams and Slack.
+- [PRISM GRC Software for Governance & Compliance](https://xploit-security.com/products/prism-grc/): PRISM GRC software unifies risk, compliance, audits and evidence for 40+ frameworks, with opt-in AI and SaaS or on-premises deployment.
+- [Firewall Audit Software: XFSA Security Analyzer](https://xploit-security.com/products/firewall-security-analyzer/): XFSA firewall audit software checks configs for vulnerable firmware, risky rules, hardening gaps and compliance on your infrastructure.
+- [OT Incident Response: Free Security Scenarios](https://xploit-security.com/products/ot-attack-scenarios/): Practice OT incident response with ten free ICS and SCADA attack scenarios. Make decisions, learn from outcomes and earn a certificate.
+- [SCADA Software & Simulator for OT Training](https://xploit-security.com/products/scada-simulator/): Test defenses and train staff with SCADA software simulation, authentic PLCs and a miniature plant replica tailored to your operations.
+
+## Related resources
+
+- [Xploit Academy](https://www.xploitacademy.com/): Cybersecurity training.
